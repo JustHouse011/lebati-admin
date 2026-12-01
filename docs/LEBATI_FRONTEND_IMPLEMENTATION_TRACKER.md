@@ -51,3 +51,9 @@ New functionality is sandbox-only. No production environment changes or automati
 - The user review gate applies to preview and production deployment. No deployment or production environment changes were performed.
 
 See [backend roadmap](LEBATI_BACKEND_INTEGRATION_ROADMAP.md) and [delivery report](LEBATI_FRONTEND_DELIVERY_REPORT.md).
+
+## Phase 3 continuation
+
+Continued from the Phase 2 commit on `feature/lebati-phase-3-ux-refinement`. The shared design system, compact context header/page search, grouped navigation, six-KPI executive view, transaction/risk drawers, presentation simulator, OTP/phone previews, question editor and merchant progress have been refined. Frontend routes/charts now load lazily, with a stable framework chunk and no increased warning threshold. Original API/server security, production environment and legacy records remain preserved.
+
+The UX register and full delivery report are in [LEBATI_PHASE_3_UX_REFINEMENT.md](LEBATI_PHASE_3_UX_REFINEMENT.md). It records baseline findings, screenshots, measured bundle sizes, final validation, known limitations and local commit details. This continues to be a synthetic frontend build requiring manual review; nothing is pushed or deployed. Production persistence, provider integrations and bidirectional legacy synchronisation remain backend dependencies.
