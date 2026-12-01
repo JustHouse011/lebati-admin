@@ -65,7 +65,7 @@ export function GeographicTrends({ data, filters }: { data: Cohort[]; filters: G
             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
             <YAxis width={66} tick={{ fontSize: 11 }} tickFormatter={(value) => money ? 'R' + Intl.NumberFormat('en-ZA', { notation: 'compact' }).format(value / 100) : formatRate(value)} />
             <Tooltip formatter={(value) => display(Number(value))} contentStyle={{ background: '#102235', color: 'white', borderRadius: 10 }} itemStyle={{ color: 'white' }} />
-            <Bar name="Recorded value" dataKey="value" fill="#087E87" radius={[4, 4, 0, 0]} />
+            <Bar isAnimationActive={false} name="Recorded value" dataKey="value" fill="#345ee3" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

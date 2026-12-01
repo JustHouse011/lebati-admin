@@ -1,21 +1,29 @@
-import ExecutiveOverview from './ExecutiveOverview'
-import { TransactionMonitoring, CategoryIntelligence, InterventionCentre } from '../transactions/TransactionPages'
-import InterventionSimulator from '../interventions/InterventionSimulator'
-import RiskPage from '../risk-intelligence/RiskPage'
-import EducationPage from '../education/EducationPage'
-import CommunicationPage from '../communications/CommunicationPage'
-import OtpPage from '../otp/OtpSimulator'
-import MerchantPage from '../merchants/MerchantPage'
-import ConsumerPage from '../consumer-credit/ConsumerPage'
-import RewardsPage from '../rewards/RewardsPage'
-import InstitutionPage from '../institutions/InstitutionPage'
-import { IntegrationsPage, PartnersPage, UsersPage } from '../administration/DirectoryPages'
-import CompliancePage from '../administration/CompliancePage'
-import ConfigurationPage from '../administration/ConfigurationPage'
-import ReportsPage from '../reports/ReportsPage'
+import { lazy, Suspense } from 'react'
 import type { Workspace } from '../dashboard/workspaceData'
+const ExecutiveOverview = lazy(() => import('./ExecutiveOverview'))
+const TransactionMonitoring = lazy(() => import('../transactions/TransactionPages').then((module) => ({ default: module.TransactionMonitoring })))
+const CategoryIntelligence = lazy(() => import('../transactions/TransactionPages').then((module) => ({ default: module.CategoryIntelligence })))
+const InterventionCentre = lazy(() => import('../transactions/TransactionPages').then((module) => ({ default: module.InterventionCentre })))
+const InterventionSimulator = lazy(() => import('../interventions/InterventionSimulator'))
+const RiskPage = lazy(() => import('../risk-intelligence/RiskPage'))
+const EducationPage = lazy(() => import('../education/EducationPage'))
+const CommunicationPage = lazy(() => import('../communications/CommunicationPage'))
+const OtpPage = lazy(() => import('../otp/OtpSimulator'))
+const MerchantPage = lazy(() => import('../merchants/MerchantPage'))
+const ConsumerPage = lazy(() => import('../consumer-credit/ConsumerPage'))
+const RewardsPage = lazy(() => import('../rewards/RewardsPage'))
+const InstitutionPage = lazy(() => import('../institutions/InstitutionPage'))
+const IntegrationsPage = lazy(() => import('../administration/DirectoryPages').then((module) => ({ default: module.IntegrationsPage })))
+const PartnersPage = lazy(() => import('../administration/DirectoryPages').then((module) => ({ default: module.PartnersPage })))
+const UsersPage = lazy(() => import('../administration/DirectoryPages').then((module) => ({ default: module.UsersPage })))
+const CompliancePage = lazy(() => import('../administration/CompliancePage'))
+const ConfigurationPage = lazy(() => import('../administration/ConfigurationPage'))
+const ReportsPage = lazy(() => import('../reports/ReportsPage'))
 
-export default function SandboxRoutes({ workspace, module }: { workspace: Workspace; module: string }) {
+export default function SandboxRoutes(props: { workspace: Workspace; module: string }) {
+  return <Suspense fallback={<section role="status" className="space-y-4"><p className="text-sm">Loading intelligence workspace…</p><div className="grid gap-4 sm:grid-cols-3">{[1,2,3].map((item) => <div className="settings-card h-28 animate-pulse" key={item} />)}</div><div className="settings-card h-64 animate-pulse" /></section>}><ModuleView {...props} /></Suspense>
+}
+function ModuleView({ workspace, module }: { workspace: Workspace; module: string }) {
   switch (module) {
     case 'transactions': return <TransactionMonitoring workspace={workspace} />
     case 'risk-intelligence': return <RiskPage workspace={workspace} />
@@ -42,3 +50,4 @@ export default function SandboxRoutes({ workspace, module }: { workspace: Worksp
     default: return <ExecutiveOverview workspace={workspace} />
   }
 }
+

@@ -23,6 +23,7 @@ export type Action =
   | { type: 'transaction'; input: SimulationInput }
   | { type: 'intervention'; id: string; next: InterventionStatus; note: string }
   | { type: 'assignIntervention'; id: string; reviewer: string }
+  | { type: 'simulationClock'; id: string; paused: boolean }
   | { type: 'answer'; id: string; answer: number }
   | { type: 'tick' }
   | { type: 'message'; related: string; channel: Channel; institution: Transaction['institution']; recipient: string; body: string; purpose: string; fail?: boolean }
@@ -61,6 +62,7 @@ const idFor = (prefix: string, count: number) => prefix + '-' + String(count + 1
 export const badgeEligible = (merchant: Merchant) => merchant.status === 'Verified' && (merchant.category === 'Gambling' || merchant.category === 'Liquor' ? merchant.licence === 'Verified sample' : true)
 
 export function reduceSandbox(original: SandboxState, action: Action, now = Date.now()): SandboxState {
+  if (action.type === 'tick' && !original.interventions.some((item) => item.deadline && item.deadline <= now && liveStates.includes(item.status))) return original
   const state = structuredClone(original)
   const timestamp = new Date(now).toISOString()
   function audit(resource: string, event: string, before: string, after: string, institution: Transaction['institution'] | 'global' = 'global') {
@@ -97,6 +99,8 @@ export function reduceSandbox(original: SandboxState, action: Action, now = Date
     if (next === 'RESOLVED' && before === 'MANUAL_REVIEW') transaction.status = 'Approved'
     else transaction.status = statuses[next] ?? transaction.status
     if (!liveStates.includes(next)) intervention.deadline = null
+    delete intervention.pausedRemaining
+    delete intervention.pausedAt
     intervention.reason = note || intervention.reason
     audit(intervention.id, 'Intervention ' + next.toLowerCase().replaceAll('_', ' '), before, next, intervention.institution)
   }
@@ -132,6 +136,22 @@ export function reduceSandbox(original: SandboxState, action: Action, now = Date
       category: 'Simulated policy trigger', confidence: input.score, reason: 'Explicit simulator scenario, subject to human review.', status: 'Open', reviewer: 'Unassigned', notes: '', at: timestamp })
     transaction.status = 'Intervention required'
     audit(intervention.id, 'Intervention created', 'CLASSIFIED', 'INTERVENTION_REQUIRED', transaction.institution)
+  } else if (action.type === 'simulationClock') {
+    const item = state.interventions.find((entry) => entry.id === action.id)
+    if (!item || !liveStates.includes(item.status)) throw new Error('Only an active sandbox challenge can be paused.')
+    if (action.paused) {
+      if (!item.deadline || item.deadline <= now) throw new Error('This challenge is no longer running.')
+      item.pausedRemaining = item.deadline - now
+      item.pausedAt = now
+      item.deadline = null
+    } else {
+      if (!item.pausedRemaining) throw new Error('This challenge is not paused.')
+      item.deadline = now + item.pausedRemaining
+      if (item.startedAt && item.pausedAt) item.startedAt += now - item.pausedAt
+      delete item.pausedRemaining
+      delete item.pausedAt
+    }
+    audit(item.id, action.paused ? 'Sandbox clock paused' : 'Sandbox clock resumed', '', item.status, item.institution)
   } else if (action.type === 'assignIntervention') {
     const item = state.interventions.find((entry) => entry.id === action.id)
     if (!item || action.reviewer.trim().length < 2) throw new Error('An intervention and reviewer are required.')
@@ -143,6 +163,7 @@ export function reduceSandbox(original: SandboxState, action: Action, now = Date
     if (item.deadline && item.deadline <= now && liveStates.includes(item.status)) {
       move(item, 'EXPIRED', 'Sandbox timer elapsed')
     } else if (action.type === 'answer') {
+      if (item.pausedRemaining) throw new Error('Resume the sandbox challenge before answering.')
       if (!liveStates.includes(item.status)) throw new Error('This challenge is not accepting answers.')
       const question = state.questions.find((entry) => entry.id === item.question)
       if (!question || action.answer !== question.correct) throw new Error('That answer needs another look. Read the explanation and try again.')

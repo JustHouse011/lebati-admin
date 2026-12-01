@@ -106,6 +106,21 @@ describe('shared sandbox domain', () => {
     expect(state.curricula[0].questions).toEqual(['Q-AUTHORED'])
     expect(initial.questions).not.toContainEqual(question)
   })
+
+  it('pauses only the selected fictional clock, blocks answers while paused, and resumes with the remaining time', () => {
+    let state = reduceSandbox(seedSandbox(), { type: 'transaction', input: input() }, now)
+    const id = state.interventions.at(-1)!.id
+    state = reduceSandbox(state, { type: 'intervention', id, next: 'EDUCATION_PENDING', note: 'Issued' }, now)
+    state = reduceSandbox(state, { type: 'simulationClock', id, paused: true }, now + 20000)
+    expect(state.interventions.at(-1)?.pausedRemaining).toBe(100000)
+    expect(reduceSandbox(state, { type: 'tick' }, now + 200000)).toBe(state)
+    expect(() => reduceSandbox(state, { type: 'answer', id, answer: 0 }, now + 210000)).toThrow(/Resume/)
+    state = reduceSandbox(state, { type: 'simulationClock', id, paused: false }, now + 220000)
+    expect(state.interventions.at(-1)?.deadline).toBe(now + 320000)
+    expect(state.interventions.at(-1)?.startedAt).toBe(now + 200000)
+    expect(state.transactions).toHaveLength(seedSandbox().transactions.length + 1)
+    expect(state.audit.filter((item) => /clock paused|clock resumed/.test(item.action))).toHaveLength(2)
+  })
 })
 
 describe('isolated OTP simulator', () => {

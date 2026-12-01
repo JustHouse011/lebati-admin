@@ -23,6 +23,7 @@ export type Intervention = {
   id: string; transaction: string; institution: InstitutionId; status: InterventionStatus; channel: Channel; duration: number;
   deadline: number | null; startedAt: number | null; completedAt: number | null; question: string; answers: number[];
   reviewer: string; reason: string; scenario: 'Success' | 'Timeout' | 'Delivery failure' | 'False positive' | 'Escalation';
+  pausedRemaining?: number; pausedAt?: number;
 }
 export type EducationQuestion = { id: string; title: string; options: string[]; correct: number; explanation: string; category: string; difficulty: string; language: string; active: boolean }
 export type Curriculum = { id: string; name: string; category: string; status: 'Draft' | 'Published' | 'Archived'; language: string; policy: string; questions: string[] }

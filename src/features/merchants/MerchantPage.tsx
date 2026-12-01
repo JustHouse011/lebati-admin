@@ -18,6 +18,7 @@ export default function MerchantPage({ workspace, verification = false, smme = f
   const transactions = filterTransactions(state, workspace, params)
   const [selected, setSelected] = useState(params.get('record') ?? '')
   const [wizard, setWizard] = useState<Merchant | 'new' | null>(null)
+  const [notice, setNotice] = useState('')
   const [view, setView] = useState('Table')
   const [period, setPeriod] = useState(90)
   const [checklist, setChecklist] = useState<string[]>([])
@@ -38,6 +39,7 @@ export default function MerchantPage({ workspace, verification = false, smme = f
   return <Page title={title} description={smme ? 'Observed digital trade and patronage profiles. Indicators are illustrative and provide no lending recommendation.' : verification ? 'Review fictional documents, contact evidence and responsible-trading badge eligibility.' : 'Register and manage fictional merchants, trading information and evidence.'} prompt="Explain merchant verification evidence and the limits of observed financial profiles." actions={!smme && !verification ? <button type="button" className="settings-button" onClick={() => setWizard('new')}>Register merchant</button> : undefined}>
     <Metrics items={[{ label: 'Registered merchants', value: rows.length }, { label: 'Verified', value: rows.filter((item) => item.status === 'Verified').length }, { label: 'Pending verification', value: rows.filter((item) => item.status === 'Verification pending').length }, { label: 'Eligible for badge', value: eligible.length }]} />
     <SandboxFilters workspace={workspace} /><Tabs items={tabs} value={tab} onChange={setTab} />
+    {notice && <p className="sb-sandbox-note sb-success" role="status">{notice}<button className="ml-auto underline" onClick={() => setNotice('')}>Dismiss</button></p>}
     <div className="settings-card flex flex-wrap items-end gap-3">
       <Field label="Merchant status"><select className="settings-input" value={status} onChange={(event) => setStatus(event.target.value)}><option value="">All statuses</option>{[...new Set(rows.map((item) => item.status))].map((entry) => <option key={entry}>{entry}</option>)}</select></Field>
       {smme ? <Field label="Observation period"><select className="settings-input" value={period} onChange={(event) => setPeriod(Number(event.target.value))}>{[30, 90, 180].map((entry) => <option key={entry} value={entry}>{entry} days ending 1 December 2026</option>)}</select></Field> : <Field label="Directory view"><select className="settings-input" value={view} onChange={(event) => setView(event.target.value)}><option>Table</option><option>Grid</option></select></Field>}
@@ -62,6 +64,6 @@ export default function MerchantPage({ workspace, verification = false, smme = f
       <TransactionTable transactions={txFor(selectedMerchant.id)} /><AuditTimeline resource={selectedMerchant.id} />
       {!verification && <Link className="settings-button secondary" to={route('merchant-verification')}>Open verification workbench</Link>}
     </Drawer>}
-    {wizard && <MerchantWizard merchant={wizard === 'new' ? undefined : wizard} workspace={workspace} close={() => setWizard(null)} />}
+    {wizard && <MerchantWizard merchant={wizard === 'new' ? undefined : wizard} workspace={workspace} onComplete={() => setNotice('Sample registration saved. The merchant is pending evidence review; this does not establish regulatory licensing.')} close={() => setWizard(null)} />}
   </Page>
 }

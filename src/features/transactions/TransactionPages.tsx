@@ -26,9 +26,11 @@ export function TransactionTable({ transactions, title = 'Transactions' }: { tra
       { label: 'Simulated risk', value: (item) => item.score }, { label: 'Status', value: (item) => item.status, render: (item) => <Status value={item.status} /> },
       { label: 'Intervention', value: (item) => state.interventions.find((entry) => entry.transaction === item.id)?.status ?? 'None' },
     ]} />
-    {transaction && <Drawer title={transaction.id} onClose={() => setSelected(null)}>
-      <RecordFields fields={{ 'Date and time': dateTime(transaction.at), 'Masked beneficiary': transaction.beneficiary, Institution: transaction.institution.toUpperCase(), 'Funding source': transaction.programme, Merchant: merchant?.name ?? transaction.merchant, MCC: transaction.mcc, Category: transaction.category, Amount: money(transaction.amount), 'Simulated risk score': transaction.score, Status: transaction.status, Narrative: transaction.narrative, 'Classification confidence': 'Illustrative rule output only', 'Decision explanation': 'Sandbox review rule; human review required for any consequential decision.' }} />
-      {intervention && <InterventionPanel id={intervention.id} />}
+    {transaction && <Drawer wide title={transaction.id} onClose={() => setSelected(null)}>
+      <section><h3 className="sb-section-title">Transaction overview</h3><RecordFields fields={{ 'Date and time': dateTime(transaction.at), 'Masked beneficiary': transaction.beneficiary, Institution: transaction.institution.toUpperCase(), 'Funding source': transaction.programme, Amount: money(transaction.amount), Status: transaction.status }} /></section>
+      <section><h3 className="sb-section-title">Merchant information</h3><RecordFields fields={{ Merchant: merchant?.name ?? transaction.merchant, MCC: transaction.mcc, Verification: merchant?.status ?? 'Unknown', Licence: merchant?.licence ?? 'Unknown' }} /></section>
+      <section><h3 className="sb-section-title">Classification & risk explanation</h3><RecordFields fields={{ Category: transaction.category, 'Simulated risk score': transaction.score, Narrative: transaction.narrative, 'Classification confidence': 'Illustrative rule output only', 'Decision explanation': 'Sandbox review rule; human review required for any consequential decision.' }} /></section>
+      {intervention && <section><h3 className="sb-section-title">Intervention history & learning</h3><InterventionPanel id={intervention.id} /></section>}
       <AuditTimeline resource={transaction.id} />
     </Drawer>}
   </>
@@ -65,13 +67,13 @@ export function TransactionMonitoring({ workspace }: { workspace: Workspace }) {
   }>
     <Metrics items={[{ label: 'Transactions monitored', value: rows.length }, { label: 'Observed value', value: money(sum(rows)) }, { label: 'Approved transactions', value: rows.filter((item) => item.status === 'Approved').length }, { label: 'Flagged transactions', value: rows.filter((item) => item.score >= state.settings.riskThreshold).length }, { label: 'Pending interventions', value: state.interventions.filter((item) => rows.some((row) => row.id === item.transaction) && liveStates.includes(item.status)).length }, { label: 'Failed transactions', value: rows.filter((item) => ['Expired', 'Declined'].includes(item.status)).length }]} />
     <SandboxFilters workspace={workspace} />
-    <section className="settings-card flex flex-wrap items-end gap-3">
+    <details className="settings-card"><summary className="cursor-pointer text-sm">Advanced filters · status, risk, merchant & amount</summary><div className="mt-4 flex flex-wrap items-end gap-3">
       <Field label="Transaction status"><select className="settings-input" value={status} onChange={(event) => setStatus(event.target.value)}><option value="">All statuses</option>{[...new Set(all.map((item) => item.status))].map((entry) => <option key={entry}>{entry}</option>)}</select></Field>
       <Field label="Risk level"><select className="settings-input" value={risk} onChange={(event) => setRisk(event.target.value)}><option value="">All levels</option>{['Low', 'Medium', 'High'].map((entry) => <option key={entry}>{entry}</option>)}</select></Field>
       <Field label="Merchant"><select className="settings-input" value={merchant} onChange={(event) => setMerchant(event.target.value)}><option value="">All merchants</option>{state.merchants.filter((item) => workspace === 'global' || item.institution === workspace).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
       <Field label="Minimum amount"><input type="number" min="0" className="settings-input w-36" value={min} onChange={(event) => setMin(event.target.value)} /></Field>
       <Field label="Maximum amount"><input type="number" min={min || 0} className="settings-input w-36" value={max} onChange={(event) => setMax(event.target.value)} /></Field>
-    </section>
+    </div></details>
     {running && <p role="status" className="text-sm">Sandbox feed running · one sample every five seconds</p>}
     <TransactionTable transactions={rows} />
     <div className="flex flex-wrap gap-3"><Link className="settings-button" to={route('intervention-simulator')}>Open intervention simulator</Link><button type="button" className="settings-button secondary" onClick={() => setConfirmReset(true)}><RotateCcw size={15} /> Reset simulation</button></div>
@@ -100,7 +102,8 @@ export function CategoryIntelligence({ workspace, category }: { workspace: Works
 
 export function InterventionCentre({ workspace, transactionIds, embedded = false }: { workspace: Workspace; transactionIds?: Set<string>; embedded?: boolean }) {
   const { state } = useSandbox()
-  const [selected, setSelected] = useState<string | null>(null)
+  const [interventionParams] = useSearchParams()
+  const [selected, setSelected] = useState<string | null>(interventionParams.get('record'))
   const tabs = ['All interventions', 'Active interventions', 'Pending education', 'Completed', 'Expired', 'Escalated']
   const { tab, setTab } = useTab(tabs)
   const scoped = state.interventions.filter((item) => (workspace === 'global' || workspace === item.institution) && (!transactionIds || transactionIds.has(item.transaction)))

@@ -1,12 +1,12 @@
-import { ArrowDownUp, ArrowUpRight, Bot, Download, Search, X } from 'lucide-react'
-import { useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { ArrowDownUp, ArrowUpRight, Bot, Download, Search, X, Activity, CheckCircle2, Circle } from 'lucide-react'
+import { lazy, Suspense, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { AssistantContext } from '../assistant/assistantContext'
 import { downloadCsv } from '../dashboard/workspaceRecords'
 import { categories, provinces, type Transaction } from './types'
 import { useSandbox } from './context'
 import { count, dateTime, money, readable } from './selectors'
+const ChartCanvas = lazy(() => import('./ChartCanvas'))
 
 export function Tabs({ items, value, onChange, label = 'Page views' }: { items: readonly string[]; value: string; onChange: (tab: string) => void; label?: string }) {
   return <nav aria-label={label} className="sb-tabs">{items.map((tab) => <button key={tab} type="button" aria-current={value === tab ? 'page' : undefined} onClick={() => onChange(tab)}>{tab}</button>)}</nav>
@@ -24,28 +24,29 @@ export function Page({ title, description, children, actions, prompt }: { title:
     {children}
   </section>
 }
-export function Metrics({ items }: { items: { label: string; value: string | number; note?: string; href?: string }[] }) {
-  return <dl className="sb-metrics">{items.map((item) => {
-    const content = <><dt>{item.label}</dt><dd>{typeof item.value === 'number' ? count(item.value) : item.value}</dd>{item.note && <p>{item.note}</p>}{item.href && <ArrowUpRight className="sb-metric-arrow" size={15} aria-hidden="true" />}</>
+export function Metrics({ items, primary = false }: { items: { label: string; value: string | number; note?: string; href?: string }[]; primary?: boolean }) {
+  return <dl className={'sb-metrics' + (primary ? ' sb-primary-metrics' : '')}>{items.map((item) => {
+    const content = <><dt><Activity size={14} aria-hidden="true" />{item.label}</dt><dd>{typeof item.value === 'number' ? count(item.value) : item.value}</dd>{item.note && <p>{item.note}</p>}{item.href && <ArrowUpRight className="sb-metric-arrow" size={15} aria-hidden="true" />}</>
     return <div key={item.label} className="sb-metric">{item.href ? <Link to={item.href}>{content}</Link> : content}</div>
   })}</dl>
 }
 export function Status({ value }: { value: string }) {
   const positive = ['verified', 'completed', 'approved', 'delivered', 'eligible', 'active', 'published', 'resolved', 'issued', 'education_completed', 'release_eligible', 'retry_eligible']
-  const tone = positive.includes(value.toLowerCase()) ? 'positive' : /fail|reject|expired|locked|escalat|declined|suspended/i.test(value) ? 'negative' : 'neutral'
-  return <span className={'sb-status ' + tone}>{readable(value)}</span>
+  const tone = positive.includes(value.toLowerCase()) ? 'positive' : /fail|reject|expired|locked|escalat|declined|suspended/i.test(value) ? 'negative' : /pending|review|flagged|progress|requested|queued|draft|required/i.test(value) ? 'pending' : 'neutral'
+  return <span className={'sb-status ' + tone}>{tone === 'positive' ? <CheckCircle2 size={12} aria-hidden="true" /> : <Circle size={8} fill="currentColor" aria-hidden="true" />}{readable(value)}</span>
 }
-export function Drawer({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
+export function Drawer({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   const headingId = useId()
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
     const dialog = ref.current
     dialog?.showModal()
-    return () => dialog?.close()
+    return () => { dialog?.close(); if (opener?.isConnected) opener.focus() }
   }, [])
-  return <dialog ref={ref} className="workspace-drawer settings-card sandbox-area" aria-labelledby={headingId} onCancel={(event) => { event.preventDefault(); onClose() }}>
-    <div className="mb-5 flex items-start justify-between gap-3 border-b border-slate-200 pb-4"><h2 id={headingId} className="text-2xl">{title}</h2><button className="settings-button secondary !p-2" aria-label="Close details" type="button" onClick={onClose}><X size={18} /></button></div>
-    <div className="space-y-5">{children}</div>
+  return <dialog ref={ref} className={'workspace-drawer settings-card sandbox-area' + (wide ? ' sb-drawer-wide' : '')} aria-labelledby={headingId} onCancel={(event) => { event.preventDefault(); onClose() }}>
+    <div className="sb-drawer-header"><div><p className="sb-eyebrow">Record workspace</p><h2 id={headingId} className="text-xl">{title}</h2></div><button autoFocus className="settings-button secondary !p-2" aria-label="Close details" type="button" onClick={onClose}><X size={18} /></button></div>
+    <div className="sb-drawer-content space-y-5">{children}</div>
   </dialog>
 }
 export function Confirm({ title, children, onConfirm, onCancel }: { title: string; children: ReactNode; onConfirm: () => void; onCancel: () => void }) {
@@ -82,27 +83,23 @@ export function DataTable<T extends { id: string }>({ title, rows, columns, onOp
       {exportable && <button type="button" className="settings-button secondary" aria-label={'Export ' + title.toLowerCase()} onClick={() => downloadCsv(filename, [columns.map((column) => column.label), ...filtered.map((row) => columns.map((column) => column.value(row)))])}><Download size={16} aria-hidden="true" /> CSV</button>}
     </div></div>
     <p className="my-3 text-xs opacity-65" aria-live="polite">{count(filtered.length)} records</p>
-    {filtered.length ? <div className="overflow-x-auto"><table className="sb-table"><caption className="sr-only">{title}</caption><thead><tr>
+    {filtered.length ? <div className="sb-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={title + ' scrollable table'}><table className="sb-table"><caption className="sr-only">{title}</caption><thead><tr>
       {columns.map((column, index) => <th key={column.label} scope="col" aria-sort={index === sort.index ? sort.ascending ? 'ascending' : 'descending' : undefined}>
         <button type="button" className="inline-flex items-center gap-1 text-left" onClick={() => setSort({ index, ascending: index === sort.index ? !sort.ascending : true })}>{column.label}<ArrowDownUp size={12} aria-hidden="true" /></button>
       </th>)}
-    </tr></thead><tbody>{filtered.slice(activePage * 12, activePage * 12 + 12).map((row) => <tr key={row.id}>{columns.map((column, index) => <td key={column.label}>
+    </tr></thead><tbody>{filtered.slice(activePage * 12, activePage * 12 + 12).map((row) => <tr key={row.id} data-attention={columns.some((column) => column.label === 'Status' && /flagged|review|expired|intervention required/i.test(String(column.value(row))))}>{columns.map((column, index) => <td key={column.label} className={typeof column.value(row) === 'number' ? 'sb-number' : undefined}>
       {index === 0 && onOpen ? <button type="button" className="sb-table-link" onClick={() => onOpen(row)}>{column.render?.(row) ?? column.value(row)}<ArrowUpRight size={13} aria-hidden="true" /></button> : column.render?.(row) ?? column.value(row)}
     </td>)}</tr>)}</tbody></table></div> : <div className="sb-empty"><Search size={24} aria-hidden="true" /><p>No records match this view.</p><button type="button" className="underline text-sm" onClick={() => setSearch('')}>Clear search</button></div>}
     {filtered.length > 12 && <div className="mt-4 flex items-center justify-between gap-2 text-xs"><button type="button" className="settings-button secondary" disabled={activePage === 0} onClick={() => setPage(activePage - 1)}>Previous</button><span>{activePage * 12 + 1}–{Math.min(filtered.length, activePage * 12 + 12)} of {filtered.length}</span><button type="button" className="settings-button secondary" disabled={activePage * 12 + 12 >= filtered.length} onClick={() => setPage(activePage + 1)}>Next</button></div>}
   </section>
 }
-export function Chart({ title, points, moneyValues = false }: { title: string; points: { name: string; value: number }[]; moneyValues?: boolean }) {
+export function Chart({ title, points, moneyValues = false, kind, onSelect }: { title: string; points: { name: string; value: number }[]; moneyValues?: boolean; kind?: 'bar' | 'trend' | 'distribution'; onSelect?: (name: string) => void }) {
   return <section className="settings-card min-w-0"><h3 className="mb-4 text-lg">{title}</h3>{points.some((point) => point.value) ? <>
-    <div className="h-56 min-w-0"><ResponsiveContainer width="100%" height="100%" minWidth={0}><BarChart data={points} margin={{ left: -15, right: 12 }}>
-      <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.2} /><XAxis dataKey="name" tick={{ fontSize: 10 }} /><YAxis tick={{ fontSize: 10 }} tickFormatter={(value) => Intl.NumberFormat('en-ZA', { notation: 'compact' }).format(value)} />
-      <Tooltip formatter={(value) => moneyValues ? money(Number(value)) : count(Number(value))} contentStyle={{ background: '#102235', color: 'white', borderRadius: 12 }} itemStyle={{ color: 'white' }} />
-      <Bar dataKey="value" name={moneyValues ? 'ZAR' : 'Count'} fill="#244aca" radius={[5, 5, 0, 0]} />
-    </BarChart></ResponsiveContainer></div><details className="mt-3 text-xs"><summary className="cursor-pointer">View chart data</summary><ul className="mt-2 space-y-1">{points.map((point) => <li key={point.name}>{point.name} · {moneyValues ? money(point.value) : count(point.value)}</li>)}</ul></details>
+    <Suspense fallback={<div className="sb-chart-loading" role="status">Loading chart…</div>}><ChartCanvas points={points} moneyValues={moneyValues} kind={kind ?? (/time|trend|month/i.test(title) ? 'trend' : 'bar')} onSelect={onSelect} /></Suspense><details className="mt-3 text-xs"><summary className="cursor-pointer">View chart data</summary><ul className="mt-2 space-y-1">{points.map((point) => <li key={point.name}>{onSelect ? <button className="underline" type="button" onClick={() => onSelect(point.name)}>{point.name}</button> : point.name} · {moneyValues ? money(point.value) : count(point.value)}</li>)}</ul></details>
   </> : <p className="sb-empty">No activity matches these filters.</p>}</section>
 }
 export function Phone({ channel, children }: { channel: string; children: ReactNode }) {
-  return <section className="sb-phone" aria-label={channel + ' mobile preview'}><div className="sb-phone-top"><span />{channel} preview</div><div className="sb-phone-content"><p className="mb-4 text-xs opacity-65">Sandbox interaction · no message is sent</p>{children}</div></section>
+  return <section className="sb-phone" data-channel={channel} aria-label={channel + ' mobile preview'}><div className="sb-phone-top"><span /><div className="flex items-center justify-between"><span className="!m-0 !h-auto !w-auto !bg-transparent">09:41</span><span className="!m-0 !h-auto !w-auto !bg-transparent">••• ▰</span></div><p>{channel === 'WhatsApp' ? 'Lebati · WhatsApp' : channel === 'USSD' ? '*134*000# · Session preview' : channel + ' · Lebati'}</p></div><div className="sb-phone-content"><p className="mb-4 text-xs opacity-65">Sandbox interaction · no message is sent</p>{children}</div></section>
 }
 export function SandboxFilters({ workspace, forcedCategory, forcedInstitution }: { workspace: string; forcedCategory?: Transaction['category']; forcedInstitution?: Transaction['institution'] }) {
   const [params, setParams] = useSearchParams()

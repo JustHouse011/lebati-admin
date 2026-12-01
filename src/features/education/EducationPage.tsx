@@ -18,8 +18,8 @@ function QuestionEditor({ question, close }: { question?: EducationQuestion; clo
     if (dispatch({ type: 'question', input: draft })) close()
   }
   const used = state.interventions.some((item) => item.question === draft.id && !item.completedAt)
-  return <Drawer title={question ? 'Edit education question' : 'Create education question'} onClose={close}>
-    <form className="space-y-4" onSubmit={save}>
+  return <Drawer wide title={question ? 'Edit education question' : 'Create education question'} onClose={close}>
+    <div className="sb-form-preview"><form className="space-y-4" onSubmit={save}>
       <Field label="Question"><textarea required className="settings-input" maxLength={240} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Category"><select className="settings-input" value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })}>{educationCategories.map((category) => <option key={category}>{category}</option>)}</select></Field>
@@ -35,7 +35,7 @@ function QuestionEditor({ question, close }: { question?: EducationQuestion; clo
       {used && <p className="text-xs opacity-70">Existing challenges reference this question. Editing affects the sandbox learning content.</p>}
       <button className="settings-button" type="submit">Save question</button>
     </form>
-    <Phone channel="Learning"><p>{draft.title || 'Question preview'}</p>{draft.options.map((option, index) => <button key={index} type="button" className="sb-answer mt-2 w-full" onClick={() => setChoice(index)}>{option || 'Option ' + (index + 1)}</button>)}{choice !== null && <p role="status" className="mt-3 text-sm">{choice === draft.correct ? 'Correct. ' : 'Try again. '}{draft.explanation}</p>}</Phone>
+    <Phone channel="Learning"><p>{draft.title || 'Question preview'}</p>{draft.options.map((option, index) => <button key={index} type="button" className="sb-answer mt-2 w-full" onClick={() => setChoice(index)}>{option || 'Option ' + (index + 1)}</button>)}{choice !== null && <p role="status" className="mt-3 text-sm">{choice === draft.correct ? 'Correct. ' : 'Try again. '}{draft.explanation}</p>}</Phone></div>
   </Drawer>
 }
 function CurriculumEditor({ curriculum, close }: { curriculum?: Curriculum; close: () => void }) {
