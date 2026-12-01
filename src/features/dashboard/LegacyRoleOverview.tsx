@@ -84,7 +84,7 @@ export default function OverviewPage({ user }: { user: DemoUser }) {
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#087E87]">Operational summary</p>
           <h2 className="mt-2 text-2xl font-light text-[#102235]">{user.role === 'Global Administrator' ? 'Platform oversight' : user.role === 'Compliance Administrator' ? 'Restriction monitoring' : user.role === 'Gambling Operator' ? 'Organisation overview' : 'Assigned activity'}</h2>
         </div>
-        <button type="button" className="inline-flex items-center gap-2 rounded-full border border-[#C6A66B]/60 bg-[#FFF9F0] px-3 py-2 text-sm font-light text-[#102235]">
+        <button type="button" className="inline-flex items-center gap-2 border border-[#C6A66B]/60 bg-[#FFF9F0] px-3 py-2 text-sm font-light text-[#102235]">
           <Download className="h-4 w-4" />
           Export report
         </button>
@@ -107,7 +107,7 @@ export default function OverviewPage({ user }: { user: DemoUser }) {
               <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Performance</p>
               <h3 className="mt-2 text-xl font-light text-[#102235]">Verification activity</h3>
             </div>
-            <button type="button" className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600">Week <ChevronDown className="h-3.5 w-3.5" /></button>
+            <button type="button" className="inline-flex items-center gap-2 border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600">Week <ChevronDown className="h-3.5 w-3.5" /></button>
           </div>
           <div className="h-60 w-full">
             <ResponsiveContainer>

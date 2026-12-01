@@ -135,7 +135,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FA] px-4 py-8 text-[#102235] sm:px-6 lg:px-8">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F6F8FA] px-4 py-8 text-[#102235] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl rounded-[30px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(16,34,53,0.12)]">
         <div className="grid min-h-[92vh] grid-cols-1 overflow-hidden lg:grid-cols-[1fr_1.5fr_1.22fr]">
           <aside className="relative hidden overflow-hidden bg-[#102235] p-8 text-white lg:flex lg:flex-col">
@@ -222,7 +222,7 @@ function LoginPage() {
                       id="email"
                       type="email"
                       {...register('email')}
-                      className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                      className="settings-input w-full py-3 pl-10 pr-3 text-sm transition"
                       placeholder="name@lebati.co.za"
                       aria-invalid={errors.email ? 'true' : 'false'}
                     />
@@ -247,7 +247,7 @@ function LoginPage() {
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
-                      className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                      className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                       placeholder="••••••••"
                       aria-invalid={errors.password ? 'true' : 'false'}
                     />
@@ -274,7 +274,7 @@ function LoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:opacity-70"
+                  className="settings-button flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-light transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? 'Signing in...' : 'Sign in'}
                   <ArrowLeft className="h-4 w-4 rotate-180" />
@@ -342,7 +342,7 @@ function PasswordRecoveryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FA] px-4 py-10 text-[#102235] sm:px-6 lg:px-8">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F6F8FA] px-4 py-10 text-[#102235] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl rounded-[32px] border border-slate-200 bg-white p-6 shadow-[0_30px_80px_rgba(16,34,53,0.08)] sm:p-8 lg:p-10">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link to="/login" className="inline-flex items-center gap-2 text-sm font-light text-[#087E87] hover:text-[#065d68]">
@@ -374,7 +374,7 @@ function PasswordRecoveryPage() {
                     id="recovery-email"
                     type="email"
                     {...requestForm.register('email')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-3 text-sm transition"
                     placeholder="name@lebati.co.za"
                     aria-invalid={requestForm.formState.errors.email ? 'true' : 'false'}
                   />
@@ -388,7 +388,7 @@ function PasswordRecoveryPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+                className="settings-button flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
               >
                 Request reset link
               </button>
@@ -415,7 +415,7 @@ function PasswordRecoveryPage() {
             <button
               type="button"
               onClick={() => setStep('reset')}
-              className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#087E87] px-4 py-3 text-sm font-light text-white transition hover:bg-[#065d68]"
+              className="settings-button mt-6 flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
             >
               Continue to reset password
             </button>
@@ -438,7 +438,7 @@ function PasswordRecoveryPage() {
                   id="reset-token"
                   type="text"
                   {...resetForm.register('token')}
-                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                  className="settings-input w-full px-3 py-3 text-sm transition"
                 />
                 {resetForm.formState.errors.token ? (
                   <p className="mt-1.5 text-sm text-[#C34C4C]">{resetForm.formState.errors.token.message}</p>
@@ -455,7 +455,7 @@ function PasswordRecoveryPage() {
                     id="new-password"
                     type={showResetPassword ? 'text' : 'password'}
                     {...resetForm.register('password')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                   />
                   <button
                     type="button"
@@ -482,7 +482,7 @@ function PasswordRecoveryPage() {
                     id="confirm-password"
                     type={showConfirmPassword ? 'text' : 'password'}
                     {...resetForm.register('confirmPassword')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                   />
                   <button
                     type="button"
@@ -501,7 +501,7 @@ function PasswordRecoveryPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+                className="settings-button flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
               >
                 Reset password
               </button>
@@ -521,7 +521,7 @@ function PasswordRecoveryPage() {
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="mt-6 rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+              className="settings-button mt-6 px-4 py-3 text-sm font-light transition"
             >
               Return to login
             </button>
@@ -570,14 +570,14 @@ function AccessGrantedPage() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="rounded-xl bg-[#087E87] px-4 py-3 text-sm font-light text-white transition hover:bg-[#066d75]"
+            className="settings-button px-4 py-3 text-sm font-light transition"
           >
             Continue to dashboard
           </button>
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+            className="settings-button px-4 py-3 text-sm font-light transition"
           >
             Return to login
           </button>

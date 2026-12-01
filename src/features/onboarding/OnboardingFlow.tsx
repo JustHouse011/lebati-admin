@@ -1,3 +1,4 @@
+import { getPreferences } from '../../services/mockProfile'
 import { formatPreferredDate } from '../../services/mockProfile'
 import BrandLogo from '../../components/BrandLogo'
 import { APP_NAME } from '../../appName'
@@ -287,7 +288,7 @@ function OnboardingShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-[#F6F8FA] text-[#102235]">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F6F8FA] text-[#102235]">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(16,34,53,0.08)]">
           <div className="grid min-h-[92vh] lg:grid-cols-[320px_minmax(0,1fr)]">
@@ -321,7 +322,7 @@ function OnboardingShell({
                     window.localStorage.removeItem(STORAGE_KEY)
                     window.location.href = '/onboarding/invitation'
                   }}
-                  className="rounded-full border border-slate-200 px-3 py-2 text-xs font-light uppercase tracking-[0.18em] text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
+                  className="border border-slate-200 px-3 py-2 text-xs font-light uppercase tracking-[0.18em] text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
                 >
                   Reset onboarding
                 </button>
@@ -359,7 +360,7 @@ function OnboardingProgress() {
         const isCompleted = index < currentIndex
 
         return (
-          <div key={step.path} className="flex items-center gap-3">
+          <div key={step.path} aria-current={isActive ? 'step' : undefined} className="flex items-center gap-3">
             <div
               className={`flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-light ${
                 isCompleted
@@ -420,6 +421,7 @@ function InvitationPage() {
             <button
               key={invitation.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => selectInvitation(invitation)}
               className={`rounded-[28px] border p-4 text-left transition ${
                 selected
@@ -469,7 +471,7 @@ function InvitationPage() {
           type="button"
           onClick={continueToRole}
           disabled={!draft.invitationId}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light transition disabled:cursor-not-allowed"
         >
           Continue
           <ChevronRight className="h-4 w-4" />
@@ -518,6 +520,7 @@ function RolePage() {
               <button
                 key={card.value}
                 type="button"
+                aria-pressed={selected}
                 disabled={disabled}
                 onClick={() => handleRoleClick(card.value)}
                 className={`group rounded-[28px] border p-5 text-left transition ${
@@ -553,7 +556,7 @@ function RolePage() {
         <button
           type="button"
           onClick={() => navigate('/onboarding/invitation')}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
+          className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
         >
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
@@ -561,7 +564,7 @@ function RolePage() {
           type="button"
           onClick={continueRoleSelection}
           disabled={!draft.role || !allowedRole || draft.role !== allowedRole}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light transition disabled:cursor-not-allowed"
         >
           Continue
           <ArrowRight className="h-4 w-4" />
@@ -628,13 +631,13 @@ function OrganisationPage() {
         <div className="grid gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
             <label className="mb-2 block text-sm font-light text-[#102235]">Registered organisation name</label>
-            <input {...register('organisationName')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('organisationName')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.organisationName ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.organisationName.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Organisation type</label>
-            <select {...register('organisationType')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20">
+            <select {...register('organisationType')} className="settings-input w-full px-3 py-3 text-sm">
               <option>Licensed Gambling Operator</option>
               <option>Compliance Organisation</option>
               <option>Government / Regulatory Organisation</option>
@@ -645,30 +648,30 @@ function OrganisationPage() {
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Company registration number</label>
-            <input {...register('registrationNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('registrationNumber')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.registrationNumber ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.registrationNumber.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Gambling licence number</label>
-            <input {...register('licenceNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" placeholder="Optional for non-operators" />
+            <input {...register('licenceNumber')} className="settings-input w-full px-3 py-3 text-sm" placeholder="Optional for non-operators" />
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Business email</label>
-            <input {...register('businessEmail')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('businessEmail')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.businessEmail ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.businessEmail.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Contact number</label>
-            <input {...register('contactNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('contactNumber')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.contactNumber ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.contactNumber.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Province</label>
-            <select {...register('province')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20">
+            <select {...register('province')} className="settings-input w-full px-3 py-3 text-sm">
               {PROVINCES.map((province) => (
                 <option key={province} value={province}>{province}</option>
               ))}
@@ -677,46 +680,46 @@ function OrganisationPage() {
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">City</label>
-            <input {...register('city')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('city')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.city ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.city.message}</p> : null}
           </div>
 
           <div className="md:col-span-2">
             <label className="mb-2 block text-sm font-light text-[#102235]">Business address</label>
-            <textarea {...register('businessAddress')} rows={3} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <textarea {...register('businessAddress')} rows={3} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.businessAddress ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.businessAddress.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Authorised representative first name</label>
-            <input {...register('representativeFirstName')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('representativeFirstName')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeFirstName ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeFirstName.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Authorised representative surname</label>
-            <input {...register('representativeSurname')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('representativeSurname')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeSurname ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeSurname.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Representative email</label>
-            <input {...register('representativeEmail')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('representativeEmail')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeEmail ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeEmail.message}</p> : null}
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-light text-[#102235]">Representative mobile number</label>
-            <input {...register('representativeMobile')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <input {...register('representativeMobile')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeMobile ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeMobile.message}</p> : null}
           </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-200 pt-4">
-          <button type="button" onClick={() => navigate('/onboarding/role')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+          <button type="button" onClick={() => navigate('/onboarding/role')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
             <ArrowLeft className="h-4 w-4" /> Previous
           </button>
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+          <button type="submit" className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light">
             Continue <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -796,7 +799,7 @@ function IdentityPage() {
               <select
                 value={status}
                 onChange={(event) => handleOutcomeChange(event.target.value as IdentityStatus)}
-                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                className="settings-input w-full px-3 py-3 text-sm"
               >
                 <option value="not-started">Not started</option>
                 <option value="consent-required">Consent required</option>
@@ -809,11 +812,11 @@ function IdentityPage() {
             </div>
 
             <div className="flex gap-3">
-              <button type="button" onClick={startVerification} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+              <button type="button" onClick={startVerification} className="settings-button px-4 py-3 text-sm font-light">
                 {isLoading ? 'Starting...' : 'Start verification'}
               </button>
               {status === 'failed' ? (
-                <button type="button" onClick={() => setStatus('in-progress')} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+                <button type="button" onClick={() => setStatus('in-progress')} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
                   Retry
                 </button>
               ) : null}
@@ -886,7 +889,7 @@ function IdentityPage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/organisation')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/organisation')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
         <button
@@ -897,7 +900,7 @@ function IdentityPage() {
             navigate('/onboarding/contact')
           }}
           disabled={!canContinue}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed"
         >
           Continue <ArrowRight className="h-4 w-4" />
         </button>
@@ -1005,7 +1008,7 @@ function ContactPage() {
               onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, event)}
               onPaste={handlePaste}
               aria-label={`OTP digit ${index + 1}`}
-              className="h-12 w-12 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white text-center text-xl font-light text-[#102235] shadow-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20 sm:flex-none"
+              className="settings-input h-12 w-12 min-w-0 flex-1 text-center text-xl font-light text-[#102235] sm:flex-none"
             />
           ))}
         </div>
@@ -1024,17 +1027,17 @@ function ContactPage() {
 
         <div className="mt-6 flex items-center justify-between gap-3">
           <button type="button" onClick={resendCode} className="text-sm font-light text-[#087E87] hover:text-[#065d68]">Restart verification</button>
-          <button type="button" onClick={verifyCode} disabled={!isComplete} className="rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+          <button type="button" onClick={verifyCode} disabled={!isComplete} className="settings-button px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
             Verify code
           </button>
         </div>
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/identity')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/identity')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
-        <button type="button" onClick={() => navigate('/onboarding/review')} disabled={status !== 'verified'} className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" onClick={() => navigate('/onboarding/review')} disabled={status !== 'verified'} className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
           Continue <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -1162,10 +1165,10 @@ function ReviewPage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/contact')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/contact')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
-        <button type="button" onClick={handleSubmitApplication} disabled={!canSubmit} className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" onClick={handleSubmitApplication} disabled={!canSubmit} className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
           Submit application
         </button>
       </div>
@@ -1239,10 +1242,10 @@ function StatusPage() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button type="button" onClick={() => navigate('/onboarding/review')} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+          <button type="button" onClick={() => navigate('/onboarding/review')} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
             Review details
           </button>
-          <button type="button" onClick={() => navigate(nextPage)} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+          <button type="button" onClick={() => navigate(nextPage)} className="settings-button px-4 py-3 text-sm font-light">
             {state.action}
           </button>
         </div>

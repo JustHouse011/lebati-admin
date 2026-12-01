@@ -246,8 +246,8 @@ export default function AssistantProvider({ workspace, children }: { workspace: 
   return <AssistantContext.Provider value={open}>
     {children}
     {!panel && <button ref={trigger} type="button" aria-haspopup="dialog" aria-expanded={false} onClick={() => open()}
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-gold bg-navy px-4 py-3 text-sm text-white shadow-lg focus-visible:outline-2 focus-visible:outline-gold sm:bottom-6 sm:right-6">
-      <Bot className="text-gold" size={19} aria-hidden="true" /> Lebati AI
+      className="settings-button fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 text-sm shadow-lg focus-visible:outline-2 focus-visible:outline-gold sm:bottom-6 sm:right-6">
+      <Bot className="text-current" size={19} aria-hidden="true" /> Lebati AI
     </button>}
     {panel && <AssistantPanel key={workspace + panel.version} workspace={workspace} initial={panel.initial} onClose={close} />}
   </AssistantContext.Provider>

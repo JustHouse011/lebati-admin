@@ -15,7 +15,7 @@ export function ProvinceComparison({ rows, measure, onChoose }: {
     <div className="space-y-2">
       {sorted.map(({ area, metrics }) => {
         const value = metrics?.[measure]
-        return <button key={area.id} type="button" onClick={() => onChoose(area)} className="block w-full rounded-md p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
+        return <button key={area.id} type="button" onClick={() => onChoose(area)} className="block w-full p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
           <span className="flex flex-wrap justify-between gap-x-2 text-sm">
             <span>{area.name}</span><span>{value == null ? 'Unavailable' : showMeasure(measure, value)}</span>
           </span>
@@ -83,7 +83,7 @@ export function MerchantBreakdown({ metrics, onChoose }: { metrics: Metrics | nu
     <h3 className="mb-1 text-lg">Merchant category breakdown</h3>
     <p className="mb-4 text-xs opacity-75">Recorded spending by category. A category alone does not determine a review outcome.</p>
     {max ? <div className="space-y-2">{spending.filter((item) => item.cents > 0).map(({ category, cents, transactions }) =>
-      <button key={category} type="button" onClick={() => onChoose(category)} className="block w-full rounded-md p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
+      <button key={category} type="button" onClick={() => onChoose(category)} className="block w-full p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
         <span className="flex flex-wrap justify-between gap-x-2 text-sm">
           <span>{category}</span><span>{formatMoney(cents)} · {formatCount(transactions)} transactions</span>
         </span>

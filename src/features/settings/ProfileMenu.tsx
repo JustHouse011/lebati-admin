@@ -27,7 +27,7 @@ export default function ProfileMenu({ profile, role, dark }: { profile: Profile;
     { label: 'Log Out', icon: LogOut, path: '/login' },
   ]
   return <div ref={root} className="relative ml-auto" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setOpen(false) }}>
-    <button ref={trigger} type="button" aria-label="Open profile menu" aria-haspopup="menu" aria-expanded={open} aria-controls="profile-menu" onClick={() => setOpen(!open)} onKeyDown={(event) => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setOpen(true) } }} className="flex items-center gap-1 rounded-full outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal">
+    <button ref={trigger} type="button" aria-label="Open profile menu" aria-haspopup="menu" aria-expanded={open} aria-controls="profile-menu" onClick={() => setOpen(!open)} onKeyDown={(event) => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setOpen(true) } }} className="flex items-center gap-1 outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal">
       <span className="flex h-[42px] w-[42px] items-center justify-center overflow-hidden rounded-full border border-transparent bg-[#102235] text-sm text-white transition hover:border-[#087E87]">{profile.picture ? <img src={profile.picture} alt="" className="h-full w-full object-cover" /> : getInitials(profile)}</span><ChevronDown aria-hidden="true" className="h-3.5 w-3.5" />
     </button>
     <AnimatePresence>{open && <motion.div ref={menu} id="profile-menu" role="menu" aria-label="Profile" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .15 }} onKeyDown={(event) => {

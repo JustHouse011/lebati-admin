@@ -189,7 +189,7 @@ function DashboardSidebar({ user, theme, workspace }: { user: DemoUser; theme: '
         <div className={`hidden text-xs ${collapsed ? '' : 'lg:block'} ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{APP_NAME}</div>
         <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed} aria-controls="workspace-navigation" onClick={toggleSidebar}
-          className="hidden h-9 w-9 self-end items-center justify-center rounded-lg text-xs hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal lg:flex">
+          className="hidden h-9 w-9 self-end items-center justify-center text-xs hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal lg:flex">
           {collapsed ? <ChevronRight size={18} aria-hidden="true" /> : <ChevronLeft size={18} aria-hidden="true" />}
         </button>
       </div>
@@ -293,23 +293,23 @@ function ApprovalQueuePage() {
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#087E87]">Approvals</p>
           <h2 className="mt-2 text-2xl font-light text-[#102235]">Onboarding approval queue</h2>
         </div>
-        <button type="button" onClick={() => setDrawerOpen(true)} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-[#102235]">View details</button>
+        <button type="button" onClick={() => setDrawerOpen(true)} className="border border-slate-200 bg-white px-3 py-2 text-sm text-[#102235]">View details</button>
       </div>
       <div className="rounded-[28px] border border-slate-200 bg-white p-5">
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-slate-600">
+          <div className="flex items-center gap-2 text-sm text-slate-600">
             <Search className="h-4 w-4 text-slate-400" />
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search applications" className="w-48 bg-transparent outline-none" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search applications" className="settings-input w-48" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as 'all' | QueueRecord['status'])} className="rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-[#102235]">
+            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as 'all' | QueueRecord['status'])} className="settings-input px-3 py-2 text-sm text-[#102235]">
               <option value="all">All statuses</option>
               <option value="Pending">Pending</option>
               <option value="Manual review">Manual review</option>
               <option value="Needs correction">Needs correction</option>
               <option value="Approved">Approved</option>
             </select>
-            <select value={sortKey} onChange={(event) => setSortKey(event.target.value as 'submittedAt' | 'risk')} className="rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-[#102235]">
+            <select value={sortKey} onChange={(event) => setSortKey(event.target.value as 'submittedAt' | 'risk')} className="settings-input px-3 py-2 text-sm text-[#102235]">
               <option value="submittedAt">Newest</option>
               <option value="risk">Risk</option>
             </select>
@@ -358,10 +358,10 @@ function ApprovalQueuePage() {
                     <div className="flex justify-between"><span>Owner</span><span>{selected.owner}</span></div>
                   </div>
                   <div className="mt-4 space-y-2">
-                    <button type="button" onClick={() => { setSelectedId(selected.id); setDrawerOpen(true) }} className="w-full rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white">View application</button>
-                    <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="w-full rounded-xl border border-[#087E87] bg-[#EAF8F3] px-4 py-3 text-sm font-light text-[#087E87] disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
-                    <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Request manual review</button>
-                    <button type="button" onClick={() => { setDecisionReason(''); setDrawerOpen(true) }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject or correct</button>
+                    <button type="button" onClick={() => { setSelectedId(selected.id); setDrawerOpen(true) }} className="settings-button w-full px-4 py-3 text-sm font-light">View application</button>
+                    <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="settings-button w-full px-4 py-3 text-sm font-light disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
+                    <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="w-full border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Request manual review</button>
+                    <button type="button" onClick={() => { setDecisionReason(''); setDrawerOpen(true) }} className="w-full border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject or correct</button>
                   </div>
                 </>
               ) : <div className="py-10 text-sm text-slate-600">Select an application to preview details.</div>}
@@ -369,9 +369,9 @@ function ApprovalQueuePage() {
           </div>
         )}
         <div className="mt-4 flex items-center justify-between">
-          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-full border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Previous</button>
+          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Previous</button>
           <span className="text-sm text-slate-600">Page {page} of {totalPages}</span>
-          <button type="button" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} disabled={page === totalPages} className="rounded-full border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Next</button>
+          <button type="button" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} disabled={page === totalPages} className="border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Next</button>
         </div>
       </div>
       {drawerOpen && selected ? (
@@ -379,7 +379,7 @@ function ApprovalQueuePage() {
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-2xl rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_rgba(16,34,53,0.18)]">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-2xl font-light text-[#102235]">{selected.applicant}</h3>
-              <button type="button" onClick={() => setDrawerOpen(false)} className="rounded-full border border-slate-200 p-2 text-slate-600"><X className="h-4 w-4" /></button>
+              <button type="button" onClick={() => setDrawerOpen(false)} className="border border-slate-200 p-2 text-slate-600"><X className="h-4 w-4" /></button>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-[#F8FAFB] p-4 text-sm text-slate-700">
@@ -396,13 +396,13 @@ function ApprovalQueuePage() {
             </div>
             <div className="mt-4 rounded-2xl border border-slate-200 bg-[#F8FAFB] p-4 text-sm text-slate-700">
               <div className="mb-2 font-light text-[#102235]">Reason</div>
-              <textarea value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} rows={3} placeholder="Optional note for approval, rejection or correction" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 outline-none focus:border-[#087E87]" />
+              <textarea value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} rows={3} placeholder="Optional note for approval, rejection or correction" className="settings-input w-full px-3 py-3" />
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
-              <button type="button" onClick={() => completeDecision('Reject', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject</button>
-              <button type="button" onClick={() => completeDecision('Return for Correction', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Return for correction</button>
-              <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Manual review</button>
+              <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="settings-button px-4 py-3 text-sm font-light disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
+              <button type="button" onClick={() => completeDecision('Reject', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject</button>
+              <button type="button" onClick={() => completeDecision('Return for Correction', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Return for correction</button>
+              <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Manual review</button>
             </div>
           </motion.div>
         </div>
