@@ -55,7 +55,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
   return <label className="grid min-w-0 gap-1.5 text-sm"><span>{label}</span>{children}</label>
 }
 export function RecordFields({ fields }: { fields: Record<string, string | number> }) {
-  return <dl className="grid gap-4 sm:grid-cols-2">{Object.entries(fields).map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs opacity-65">{label}</dt><dd className="mt-1 break-words text-sm">{value || 'Not recorded'}</dd></div>)}</dl>
+  return <dl className="grid gap-4 sm:grid-cols-2">{Object.entries(fields).map(([label, value]) => <div key={label} className="min-w-0"><dt className="text-xs opacity-65">{label}</dt><dd className="mt-1 break-words text-sm">{value === '' ? 'Not recorded' : value}</dd></div>)}</dl>
 }
 export function AuditTimeline({ resource }: { resource: string }) {
   const { state } = useSandbox()
