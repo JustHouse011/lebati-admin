@@ -309,3 +309,6 @@ dialog.workspace-drawer.sb-drawer-wide { width: min(100%, 750px); }
 @media(max-width:639px) { .sb-otp-layout > section:first-child { order: 2; } .sb-otp-layout > section:last-child { order: 1; } }
 .sb-table th.sb-number { text-align: right; }
 @media(max-width:639px) { .sb-metric-wide { grid-column: 1 / -1; } }
+/* Recharts may retain its previous SVG width for a frame during ResizeObserver updates. */
+.sb-chart-frame { overflow: clip; }
+.sb-chart-frame .recharts-wrapper, .sb-chart-frame .recharts-surface { max-width: 100%; }

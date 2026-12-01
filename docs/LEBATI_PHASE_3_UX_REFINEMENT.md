@@ -90,11 +90,11 @@ Added consistent visible focus, labelled scroll regions and confidence/progress 
 | Largest chunk | 1,319.22 kB | 383.56 kB, lazy chart library |
 | Authenticated shell | In initial chunk | 245.62 kB, lazy |
 | New route registry | 112.42 kB with all feature views | 5.25 kB, individual lazy features |
-| CSS | 51.05 kB | 63.63 kB |
+| CSS | 51.05 kB | 63.74 kB |
 | Total JS across all chunks | Approximately 1,461.65 kB | 1,492.64 kB |
 | Chunk warning | Present | None; default threshold unchanged |
 
-The entry graph is about 54% smaller before compression. Code splitting changes when code loads; it does not remove all feature code. The added UI increases total JS and CSS slightly. Figures use decimal kB and rounded Vite output; they are not LCP, INP, bandwidth or user-latency measurements. `measure-build.mjs` traverses the generated manifest and separately records exact raw bytes and Node gzip bytes (600,924 / 187,608); its compressor result is reported separately from Vite's gzip output and is not used for the baseline gzip comparison.
+The entry graph is about 54% smaller before compression. Code splitting changes when code loads; it does not remove all feature code. The added UI increases total JS and CSS slightly. Figures use decimal kB and rounded Vite output; they are not LCP, INP, bandwidth or user-latency measurements. `measure-build.mjs` traverses the generated manifest and separately records exact raw bytes and Node gzip bytes (600,924 / 187,607); its compressor result is reported separately from Vite's gzip output and is not used for the baseline gzip comparison.
 
 Authenticated shell, onboarding, legacy role overview, individual feature pages and chart rendering are lazy. A framework cache boundary avoids duplicating React/router dependencies. The existing 1,358,922-byte geography JSON loads only for geography. The active font is 352,240 bytes; the original 325,748-byte Light TTF remains on disk but is no longer requested by CSS. Idle clock ticks now avoid cloning the whole sandbox when nothing expires; no speculative production data migration or external service was introduced.
 
@@ -135,7 +135,8 @@ Continued from the verified Phase 2 commit on `feature/lebati-phase-3-ux-refinem
 
 - `89886cb`: `feat: refine shared design system and flagship financial workflows`
 - `fa38d91`: `perf: split frontend bundles and verify local presentation workflows`
-- Final documentation commit: recorded in the delivery message and Git history.
+- `0387506`: `docs: record Phase 3 UX audit and validation results`
+- Responsive chart fix and its validation update: final delivery message and Git history.
 
 Main and Phase 2 are preserved. No push, force push, Vercel deployment or production environment change. The Vite app remains available at `http://127.0.0.1:5173` for manual review. The compiled build was separately served locally on port 5174; this is not a deployment.
 
@@ -156,3 +157,6 @@ Main and Phase 2 are preserved. No push, force push, Vercel deployment or produc
 | Local app availability | HTTP 200 at `http://127.0.0.1:5173` |
 
 Initial regression runs exposed delayed unauthenticated redirection behind the lazy shell. The existing browser-session check now runs before requesting that shell; it does not create a session or change server authentication. Settings tests await asynchronous shell rendering, and test-module preload hooks allow cold TypeScript transformation outside the OTP assertions. All behavioural assertions remain, with the original five-second test budget. The final suite passes. Visual review also corrected chart axes/legends, phone metric wrapping and OTP interaction ordering. Browser drawer checks wait for the short entrance animation to settle before measuring bounds.
+
+
+A repeated final matrix exposed a transient chart overflow while Recharts applied a ResizeObserver update. Chart frames now contain the previous SVG width during resize, with a max-width bound. A three-cycle Education resize stress check (768/390/360/1440px) passes in the Phase 3 workflow runner; chart data alternatives and interactions remain available. The full route matrix was repeated after this correction.

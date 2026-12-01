@@ -69,6 +69,12 @@ try {
   await page.keyboard.press('Escape')
   await expect(dialog).not.toBeVisible()
   await expect(record).toBeFocused()
+  await go('/dashboard/education')
+  for (let cycle = 0; cycle < 3; cycle++) for (const width of [768, 390, 360, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  }
   await go('/dashboard/education?tab=Question+bank')
   await page.getByRole('button', { name: 'Create question', exact: true }).click()
   await expect(page.locator('.sb-form-preview')).toBeVisible()
