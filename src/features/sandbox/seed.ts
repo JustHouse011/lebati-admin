@@ -9,15 +9,16 @@ export const sampleQuestions: EducationQuestion[] = [
 ]
 
 export function seedSandbox(records: RecordItem[] = initialRecords): SandboxState {
+  const sassaProgrammes = ['Older Persons Grant', 'Disability Grant', 'Child Support Grant', 'Foster Child Grant', 'Care Dependency Grant', 'Social Relief of Distress']
   const beneficiaries = records.filter((record) => record.kind === 'person').map((record, index) => ({
     id: record.id, institution: record.workspace,
-    programme: records.find((item) => item.id === record.programme)?.name ?? record.programme,
+    programme: record.workspace === 'sassa' ? sassaProgrammes[index % sassaProgrammes.length] : records.find((item) => item.id === record.programme)?.name ?? record.programme,
     province: provinces[index % provinces.length], completeness: 56 + index % 45,
     consent: 'Fictional consent record; sandbox analysis only', correction: '',
   }))
   const merchants: Merchant[] = records.filter((record) => record.kind === 'merchant').map((record, index) => ({
     id: record.id, name: record.name, institution: record.workspace, category: record.fields.Category as Merchant['category'],
-    mcc: record.fields.MCC, province: provinces[index % provinces.length], town: ['Pretoria', 'Cape Town', 'Durban', 'Polokwane'][index % 4],
+    mcc: record.fields.MCC, province: provinces[index % provinces.length], town: ['Gqeberha', 'Bloemfontein', 'Pretoria', 'Durban', 'Polokwane', 'Mbombela', 'Mahikeng', 'Kimberley', 'Cape Town'][index % provinces.length],
     contact: 'owner-' + index + '@merchant.example', owner: 'Sample owner ' + (index + 1), registration: 'SYN-REG-' + (100 + index),
     status: index % 4 === 0 ? 'Verified' : 'Verification pending', licence: index % 4 === 0 ? 'Not required' : 'Unverified',
     contactVerified: true, checklist: index % 4 === 0 ? ['Contact', 'Registration', 'Documents', 'Payment account', 'Identity', 'Municipal trading'] : ['Contact'],

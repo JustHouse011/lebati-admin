@@ -32,7 +32,9 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { APP_NAME } from '../../appName'
 import BrandLogo from '../../components/BrandLogo'
 import AssistantProvider from '../assistant/AssistantProvider'
-import WorkspaceOverview from './WorkspaceOverview'
+import SandboxProvider from '../sandbox/SandboxProvider'
+import GroupedNavigation from '../sandbox/GroupedNavigation'
+import { expandedPaths } from '../sandbox/navigation'
 import WorkspaceModule, { type RecordChange } from './WorkspaceModule'
 import { initialRecords, moduleDefinitions, workspaces, type ModulePath, type RecordItem, type Workspace } from './workspaceData'
 import ProfileMenu from '../settings/ProfileMenu'
@@ -56,6 +58,8 @@ import {
   YAxis,
 } from 'recharts'
 
+const SandboxRoutes = lazy(() => import('../sandbox/SandboxRoutes'))
+const sandboxModules = new Set(['transactions', 'risk-intelligence', 'interventions', 'intervention-simulator', 'gambling', 'liquor', 'education', 'nsfas', 'sassa', 'consumer-credit', 'merchants', 'smme-credit', 'merchant-verification', 'rewards', 'communications', 'otp', 'operators', 'reports', 'audit-logs', 'integrations', 'users-roles', 'configuration'])
 const GeographicRiskPage = lazy(() => import('../geography/GeographicRiskPage'))
 const globalGeographicAccess = { role: 'Global Administrator' } as const
 
@@ -159,7 +163,7 @@ const approvalPipeline = [
 function readSession(): DemoUser | null { return getStoredSessionUser() }
 
 function getAllowedPaths(role: DashboardRole) {
-  return navMap[role].map((item) => item.path)
+  return role === 'Global Administrator' ? [...expandedPaths, '/dashboard/referrals'] : navMap[role].map((item) => item.path)
 }
 
 function DashboardHeader({ user, workspace, onWorkspaceChange, onThemeToggle, theme, onNotificationsToggle, notificationsOpen }: {
@@ -210,7 +214,7 @@ function DashboardHeader({ user, workspace, onWorkspaceChange, onThemeToggle, th
               <div className="mb-2 flex items-center justify-between"><span className={`text-xs uppercase tracking-[0.18em] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Notifications</span><span className="text-xs text-[#087E87]">{notificationPreferences.inApp ? [notificationPreferences.restrictions, notificationPreferences.approvals, notificationPreferences.exceptions].filter(Boolean).length : 0} new</span></div>
               {!notificationPreferences.inApp && <p className="p-2 text-sm">In-app notifications are turned off.</p>}
               <div className="space-y-2">
-                {(notificationPreferences.inApp ? [notificationPreferences.restrictions && 'New restriction review assigned', notificationPreferences.approvals && 'Onboarding approval updated', notificationPreferences.exceptions && 'Verification exception cleared'].filter(Boolean) : []).map((item) => (
+                {(notificationPreferences.inApp ? [notificationPreferences.restrictions && 'New restriction review assigned', notificationPreferences.approvals && 'Onboarding approval updated', notificationPreferences.exceptions && 'Verification exception cleared'].filter((item): item is string => typeof item === 'string') : []).map((item) => (
                   <div key={item} className={`rounded-2xl border p-2 text-sm ${isDark ? 'border-slate-700 bg-slate-900 text-slate-200' : 'border-slate-200 bg-[#F8FAFB] text-slate-700'}`}>{item}</div>
                 ))}
               </div>
@@ -246,7 +250,7 @@ function DashboardSidebar({ user, theme, workspace }: { user: DemoUser; theme: '
         </button>
       </div>
       <nav id="workspace-navigation" aria-label="Workspace navigation" className="mt-4 flex-1 space-y-1.5 overflow-y-auto px-2 py-2">
-        {items.map(({ label, path, icon: Icon }) => {
+        {user.role === 'Global Administrator' ? <GroupedNavigation collapsed={collapsed} workspace={workspace} /> : items.map(({ label, path, icon: Icon }) => {
           const isActive = location.pathname === path || (path === '/settings/account' && location.pathname.startsWith('/settings/')) || (path !== '/dashboard' && location.pathname.startsWith(path))
           const itemLabel = workspace === 'nsfas' && path === '/dashboard/beneficiary-registry' ? 'Student Registry' : label
           return (
@@ -642,8 +646,15 @@ function DashboardView({ user, workspace, records, change }: { user: DemoUser; w
     )
     const module = routePath.split('/')[2] as ModulePath
     const scopedRecords = workspace === 'global' ? records : records.filter((item) => item.workspace === workspace)
+    const legacyReference = new URLSearchParams(location.search).get('record')
+    if (routePath === '/dashboard/referrals' || (module === 'interventions' && legacyReference && records.some((record) => record.kind === 'intervention' && record.id === legacyReference))) {
+      return <WorkspaceModule workspace={workspace} module="interventions" records={scopedRecords} change={change} />
+    }
+    if (routePath === '/dashboard' || sandboxModules.has(module)) return (
+      <Suspense fallback={<DashboardSkeleton />}><SandboxRoutes key={workspace + module} workspace={workspace} module={module} /></Suspense>
+    )
     if (Object.hasOwn(moduleDefinitions, module)) return <WorkspaceModule key={workspace + module} workspace={workspace} module={module} records={scopedRecords} change={change} />
-    return <WorkspaceOverview key={workspace} workspace={workspace} records={scopedRecords} reports={routePath === '/dashboard/reports'} />
+    return <div className="settings-card">This page is unavailable. Select a module from the navigation.</div>
   }
   return <OverviewPage user={user} />
 }
@@ -737,6 +748,7 @@ function DashboardShell() {
 
   return (
     <div data-theme={theme} className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0f172a] text-white' : 'bg-[#F6F8FA] text-[#102235]'}`}>
+      <SandboxProvider>
       <AssistantProvider workspace={workspace}>
       <div className="flex min-h-screen">
         <DashboardSidebar user={user} theme={theme} workspace={workspace} />
@@ -755,6 +767,7 @@ function DashboardShell() {
         </main>
       </div>
       </AssistantProvider>
+      </SandboxProvider>
     </div>
   )
 }

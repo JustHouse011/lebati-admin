@@ -22,6 +22,7 @@ export type SimulationInput = z.infer<typeof transactionInput>
 export type Action =
   | { type: 'transaction'; input: SimulationInput }
   | { type: 'intervention'; id: string; next: InterventionStatus; note: string }
+  | { type: 'assignIntervention'; id: string; reviewer: string }
   | { type: 'answer'; id: string; answer: number }
   | { type: 'tick' }
   | { type: 'message'; related: string; channel: Channel; institution: Transaction['institution']; recipient: string; body: string; purpose: string; fail?: boolean }
@@ -73,6 +74,7 @@ export function reduceSandbox(original: SandboxState, action: Action, now = Date
   function move(intervention: Intervention, next: InterventionStatus, note: string) {
     if (!nextStates[intervention.status].includes(next)) throw new Error('This transition is unavailable from the current state.')
     if (next === 'EDUCATION_COMPLETED' && !intervention.answers.length) throw new Error('Complete the learning challenge first.')
+    if ((next === 'MANUAL_REVIEW' || next === 'ESCALATED' || (next === 'RESOLVED' && intervention.status === 'MANUAL_REVIEW')) && note.trim().length < 5) throw new Error('Record a review reason of at least five characters.')
     const before = intervention.status
     intervention.status = next
     const transaction = state.transactions.find((item) => item.id === intervention.transaction)!
@@ -130,6 +132,11 @@ export function reduceSandbox(original: SandboxState, action: Action, now = Date
       category: 'Simulated policy trigger', confidence: input.score, reason: 'Explicit simulator scenario, subject to human review.', status: 'Open', reviewer: 'Unassigned', notes: '', at: timestamp })
     transaction.status = 'Intervention required'
     audit(intervention.id, 'Intervention created', 'CLASSIFIED', 'INTERVENTION_REQUIRED', transaction.institution)
+  } else if (action.type === 'assignIntervention') {
+    const item = state.interventions.find((entry) => entry.id === action.id)
+    if (!item || action.reviewer.trim().length < 2) throw new Error('An intervention and reviewer are required.')
+    audit(item.id, 'Intervention assigned', item.reviewer, action.reviewer.trim(), item.institution)
+    item.reviewer = action.reviewer.trim().slice(0, 80)
   } else if (action.type === 'intervention' || action.type === 'answer') {
     const item = state.interventions.find((entry) => entry.id === action.id)
     if (!item) throw new Error('Intervention not found.')
