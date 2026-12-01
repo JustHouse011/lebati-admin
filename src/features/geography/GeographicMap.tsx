@@ -8,7 +8,7 @@ const measures: Record<MapMeasure, string> = {
   gamblingCents: 'Gambling spend (ZAR)',
   prevalence: 'Affected participants (%)',
 }
-const shades = ['#d5f0eb', '#8acdc3', '#398f87', '#13625c']
+const shades = ['#dce6ff', '#91b0f3', '#4c74d1', '#24478e']
 
 export default function GeographicMap({ selected, trail, rows, measure, onMeasure, onSelect }: {
   selected: Area

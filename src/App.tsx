@@ -13,7 +13,7 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import {
   createBrowserRouter,
@@ -29,10 +29,10 @@ import { z } from 'zod'
 import { APP_NAME } from './appName'
 import BrandLogo from './components/BrandLogo'
 import LoginOtp from './components/LoginOtp'
-import DashboardShell from './features/dashboard/DashboardShell'
-import OnboardingFlow from './features/onboarding/OnboardingFlow'
+const DashboardShell = lazy(() => import('./features/dashboard/DashboardShell'))
+const OnboardingFlow = lazy(() => import('./features/onboarding/OnboardingFlow'))
 import { getPreferences } from './services/mockProfile'
-import { logout, mockAdminUser, persistAuthenticatedUser, resetWorkspacePassword, validateMockCredentials, type MockUser } from './services/mockAuth'
+import { getStoredSessionUser, logout, mockAdminUser, persistAuthenticatedUser, resetWorkspacePassword, validateMockCredentials, type MockUser } from './services/mockAuth'
 
 const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid business email address.'),
@@ -73,17 +73,22 @@ function App() {
   )
 }
 
+function ProtectedWorkspace() {
+  // Check the existing browser session before requesting the lazy shell.
+  return getStoredSessionUser() ? <DashboardShell /> : <Navigate to="/login" replace />
+}
+
 function LebatiApp() {
   return (
-    <Routes>
+    <Suspense fallback={<div className="min-h-screen p-8" role="status"><BrandLogo className="w-36" /><p className="my-5">Opening your workspace…</p><div className="grid gap-4 sm:grid-cols-3">{[1,2,3].map((item) => <div key={item} className="settings-card h-32 animate-pulse" />)}</div></div>}><Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<PasswordRecoveryPage />} />
       <Route path="/access-granted" element={<AccessGrantedPage />} />
-      <Route path="/dashboard/*" element={<DashboardShell />} />
-      <Route path="/settings/*" element={<DashboardShell />} />
+      <Route path="/dashboard/*" element={<ProtectedWorkspace />} />
+      <Route path="/settings/*" element={<ProtectedWorkspace />} />
       <Route path="/onboarding/*" element={<OnboardingFlow />} />
-    </Routes>
+    </Routes></Suspense>
   )
 }
 
