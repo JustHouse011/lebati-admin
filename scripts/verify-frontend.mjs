@@ -124,6 +124,7 @@ try {
       await go('/dashboard/merchants')
       await page.getByRole('button', { name: 'Sandbox test retailer', exact: true }).click()
       await expect(dialog).toBeVisible()
+      await dialog.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
       const bounds = await dialog.boundingBox()
       expect(bounds.x).toBeGreaterThanOrEqual(0)
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 1)

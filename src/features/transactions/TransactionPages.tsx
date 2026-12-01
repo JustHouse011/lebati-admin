@@ -48,7 +48,7 @@ export function TransactionMonitoring({ workspace }: { workspace: Workspace }) {
   const [merchant, setMerchant] = useState('')
   const all = filterTransactions(state, workspace, params)
   const rows = all.filter((item) => (!status || item.status === status) && (!min || item.amount >= Number(min)) &&
-    (!max || item.amount <= Number(max)) && (!merchant || item.merchant === merchant) && (!risk || (risk === 'High' ? item.score >= 70 : risk === 'Medium' ? item.score >= 40 && item.score < 70 : item.score < 40)))
+    (!max || item.amount <= Number(max)) && (!merchant || item.merchant === merchant) && (!risk || (risk === 'High' ? item.score >= state.settings.riskThreshold : risk === 'Medium' ? item.score >= 40 && item.score < state.settings.riskThreshold : item.score < 40)))
   const generate = () => {
     const institution = workspace === 'sassa' ? 'sassa' : 'nsfas'
     const person = state.beneficiaries.find((item) => item.institution === institution)!
@@ -109,7 +109,7 @@ export function InterventionCentre({ workspace, transactionIds, embedded = false
   const scoped = state.interventions.filter((item) => (workspace === 'global' || workspace === item.institution) && (!transactionIds || transactionIds.has(item.transaction)))
   const rows = scoped.filter((item) => tab === 'All interventions' || (tab === 'Active interventions' ? liveStates.includes(item.status) || item.status === 'INTERVENTION_REQUIRED' : tab === 'Pending education' ? item.status === 'EDUCATION_PENDING' : tab === 'Completed' ? Boolean(item.completedAt) : tab === 'Expired' ? item.status === 'EXPIRED' : item.status === 'ESCALATED'))
   const content = <>
-    <Metrics items={[{ label: 'Active interventions', value: scoped.filter((item) => liveStates.includes(item.status)).length }, { label: 'Pending education', value: scoped.filter((item) => item.status === 'EDUCATION_PENDING').length }, { label: 'Completed learning', value: scoped.filter((item) => item.completedAt).length }, { label: 'Expired', value: scoped.filter((item) => item.status === 'EXPIRED').length }]} />
+    <Metrics items={[{ label: 'Active interventions', value: scoped.filter((item) => liveStates.includes(item.status) || item.status === 'INTERVENTION_REQUIRED').length }, { label: 'Pending education', value: scoped.filter((item) => item.status === 'EDUCATION_PENDING').length }, { label: 'Completed learning', value: scoped.filter((item) => item.completedAt).length }, { label: 'Expired', value: scoped.filter((item) => item.status === 'EXPIRED').length }]} />
     <Tabs items={tabs} value={tab} onChange={setTab} /><DataTable title="Intervention queue" rows={rows} onOpen={(item) => setSelected(item.id)} columns={[
       { label: 'Reference', value: (item) => item.id }, { label: 'Transaction', value: (item) => item.transaction },
       { label: 'Reason', value: (item) => item.reason }, { label: 'Channel', value: (item) => item.channel },

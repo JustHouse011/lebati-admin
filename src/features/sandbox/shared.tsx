@@ -27,7 +27,7 @@ export function Page({ title, description, children, actions, prompt }: { title:
 export function Metrics({ items, primary = false }: { items: { label: string; value: string | number; note?: string; href?: string }[]; primary?: boolean }) {
   return <dl className={'sb-metrics' + (primary ? ' sb-primary-metrics' : '')}>{items.map((item) => {
     const content = <><dt><Activity size={14} aria-hidden="true" />{item.label}</dt><dd>{typeof item.value === 'number' ? count(item.value) : item.value}</dd>{item.note && <p>{item.note}</p>}{item.href && <ArrowUpRight className="sb-metric-arrow" size={15} aria-hidden="true" />}</>
-    return <div key={item.label} className="sb-metric">{item.href ? <Link to={item.href}>{content}</Link> : content}</div>
+    return <div key={item.label} className={'sb-metric' + (typeof item.value === 'string' && item.value.length > 10 ? ' sb-metric-wide' : '')}>{item.href ? <Link to={item.href}>{content}</Link> : content}</div>
   })}</dl>
 }
 export function Status({ value }: { value: string }) {
@@ -84,7 +84,7 @@ export function DataTable<T extends { id: string }>({ title, rows, columns, onOp
     </div></div>
     <p className="my-3 text-xs opacity-65" aria-live="polite">{count(filtered.length)} records</p>
     {filtered.length ? <div className="sb-table-scroll overflow-x-auto" tabIndex={0} role="region" aria-label={title + ' scrollable table'}><table className="sb-table"><caption className="sr-only">{title}</caption><thead><tr>
-      {columns.map((column, index) => <th key={column.label} scope="col" aria-sort={index === sort.index ? sort.ascending ? 'ascending' : 'descending' : undefined}>
+      {columns.map((column, index) => <th key={column.label} scope="col" className={rows[0] && typeof column.value(rows[0]) === 'number' ? 'sb-number' : undefined} aria-sort={index === sort.index ? sort.ascending ? 'ascending' : 'descending' : undefined}>
         <button type="button" className="inline-flex items-center gap-1 text-left" onClick={() => setSort({ index, ascending: index === sort.index ? !sort.ascending : true })}>{column.label}<ArrowDownUp size={12} aria-hidden="true" /></button>
       </th>)}
     </tr></thead><tbody>{filtered.slice(activePage * 12, activePage * 12 + 12).map((row) => <tr key={row.id} data-attention={columns.some((column) => column.label === 'Status' && /flagged|review|expired|intervention required/i.test(String(column.value(row))))}>{columns.map((column, index) => <td key={column.label} className={typeof column.value(row) === 'number' ? 'sb-number' : undefined}>

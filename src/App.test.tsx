@@ -3,6 +3,9 @@ import { MemoryRouter } from 'react-router-dom'
 import { LebatiApp } from './App'
 import { getStoredSessionUser } from './services/mockAuth'
 
+// Module transformation is not part of the OTP behaviour under test.
+beforeAll(async () => { await import('./features/dashboard/DashboardShell') }, 30000)
+
 describe('Lebati Stage A flows', () => {
   it('shows validation errors for invalid login input', async () => {
     render(

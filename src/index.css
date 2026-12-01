@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/Inter-Light.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 500; font-display: swap; src: url('/fonts/InterVariable.woff2') format('woff2'); }
 
 @theme {
   --color-navy: #102235;
@@ -60,7 +60,7 @@ input {
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
-/* Use the actual Light face in controls and SVG charts as well as body text. */
+/* Light is the default; controls use the real Regular face, without synthetic bold. */
 *, *::before, *::after { font-family: 'Inter', 'Segoe UI', sans-serif; font-weight: 300; font-style: normal; font-synthesis: none; }
 .settings-card { min-width: 0; padding: 1.35rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); box-shadow: 0 4px 18px #10223503; }
 .settings-input { border: 1px solid #cbd5e1; background: #f8fafb; border-radius: 12px; padding: .75rem; color: #102235; min-width: 0; }
@@ -305,4 +305,7 @@ dialog.workspace-drawer.sb-drawer-wide { width: min(100%, 750px); }
 @media(max-width:1023px) { .sb-simulator, .sb-presentation .sb-simulator { grid-template-columns: minmax(0,1fr); } .sb-scenario-config .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:479px) { .sb-scenario-config .grid { grid-template-columns: minmax(0,1fr); } }
 .sb-wizard-footer { position: sticky; bottom: -1px; background: var(--ui-surface); border-top: 1px solid var(--ui-border); padding-block: 1rem; z-index: 2; }
+.settings-button, .settings-input, .sb-context-title, .sb-tabs button, .sb-table th button { font-weight: 400; }
 @media(max-width:639px) { .sb-otp-layout > section:first-child { order: 2; } .sb-otp-layout > section:last-child { order: 1; } }
+.sb-table th.sb-number { text-align: right; }
+@media(max-width:639px) { .sb-metric-wide { grid-column: 1 / -1; } }
