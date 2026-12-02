@@ -211,7 +211,7 @@ function AssistantPanel({ workspace, initial, onClose }: { workspace: GeoWorkspa
             {questions[workspace].map((item) => <button key={item} type="button" className="settings-button secondary text-left" onClick={() => setQuestion(item)}>{item}</button>)}
           </div>}
           {[...messages, ...(draft ? [{ role: 'assistant' as const, content: draft }] : [])].map(({ role, content }, index) =>
-            <article key={index} aria-label={role === 'user' ? 'Your message' : 'Assistant response'} className={`min-w-0 break-words rounded-xl border border-slate-200 px-3 py-2 text-sm leading-relaxed ${role === 'user' ? 'ml-6 bg-teal/10' : 'assistant-markdown mr-3'}`}>
+            <article key={index} aria-label={role === 'user' ? 'Your message' : 'Assistant response'} className={`min-w-0 break-words rounded-xl border border-slate-200 px-3 py-2 text-sm leading-relaxed ${role === 'user' ? 'ml-6 bg-brand-link/10' : 'assistant-markdown mr-3'}`}>
               {role === 'user' ? <p className="whitespace-pre-wrap">{content}</p> :
                 <ReactMarkdown skipHtml disallowedElements={['img', 'a']} unwrapDisallowed>{content}</ReactMarkdown>}
             </article>)}
@@ -246,8 +246,8 @@ export default function AssistantProvider({ workspace, children }: { workspace: 
   return <AssistantContext.Provider value={open}>
     {children}
     {!panel && <button ref={trigger} type="button" aria-haspopup="dialog" aria-expanded={false} onClick={() => open()}
-      className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-gold bg-navy px-4 py-3 text-sm text-white shadow-lg focus-visible:outline-2 focus-visible:outline-gold sm:bottom-6 sm:right-6">
-      <Bot className="text-gold" size={19} aria-hidden="true" /> Lebati AI
+      className="settings-button fixed bottom-4 right-4 z-40 flex items-center gap-2 px-4 py-3 text-sm shadow-lg focus-visible:outline-2 focus-visible:outline-gold sm:bottom-6 sm:right-6">
+      <Bot className="text-current" size={19} aria-hidden="true" /> Lebati AI
     </button>}
     {panel && <AssistantPanel key={workspace + panel.version} workspace={workspace} initial={panel.initial} onClose={close} />}
   </AssistantContext.Provider>

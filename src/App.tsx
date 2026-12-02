@@ -135,10 +135,10 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FA] px-4 py-8 text-[#102235] sm:px-6 lg:px-8">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F5F6F8] px-4 py-8 text-[#132235] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl rounded-[30px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(16,34,53,0.12)]">
         <div className="grid min-h-[92vh] grid-cols-1 overflow-hidden lg:grid-cols-[1fr_1.5fr_1.22fr]">
-          <aside className="relative hidden overflow-hidden bg-[#102235] p-8 text-white lg:flex lg:flex-col">
+          <aside className="relative hidden overflow-hidden bg-[#132235] p-8 text-white lg:flex lg:flex-col">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(198,166,107,0.18),_transparent_45%)]" />
             <div className="relative z-10 flex h-full flex-col justify-between">
               <div>
@@ -149,7 +149,7 @@ function LoginPage() {
                   </div>
                 </div>
                 <div className="space-y-4">
-                  <p className="text-xs font-light uppercase tracking-[0.3em] text-[#C6A66B]">
+                  <p className="text-xs font-light uppercase tracking-[0.3em] text-[#E7C375]">
                     Secure access
                   </p>
                   <h1 className="max-w-xs font-display text-5xl leading-none text-white">
@@ -159,7 +159,7 @@ function LoginPage() {
               </div>
 
               <div className="relative z-10 mt-8 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                <div className="mb-3 flex items-center gap-3 text-[#C6A66B]">
+                <div className="mb-3 flex items-center gap-3 text-[#E7C375]">
                   <ShieldCheck className="h-5 w-5" />
                   <span className="text-sm font-light uppercase tracking-[0.18em]">
                     Security posture
@@ -178,7 +178,7 @@ function LoginPage() {
               alt="Architectural entrance"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#102235]/70 via-[#102235]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#132235]/70 via-[#132235]/20 to-transparent" />
           </div>
 
           <main className="flex items-center justify-center bg-[#FFFFFF] p-6 sm:p-8 lg:p-10">
@@ -186,12 +186,12 @@ function LoginPage() {
               <BrandLogo className="mb-6 w-44 lg:hidden" />
               <div className="mb-6 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-light text-[#087E87]">
+                  <p className="text-xs font-light text-[var(--brand-link)]">
                     {APP_NAME}
                   </p>
-                  <h2 className="mt-2 text-3xl font-light text-[#102235]">{pendingUser ? 'Verify your sign-in' : 'Welcome back'}</h2>
+                  <h2 className="mt-2 text-3xl font-light text-[#132235]">{pendingUser ? 'Verify your sign-in' : 'Welcome back'}</h2>
                 </div>
-                <span className="rounded-full border border-[#C6A66B] bg-[#FFF7EC] px-2.5 py-1 text-[10px] font-light uppercase tracking-[0.2em] text-[#102235]">
+                <span className="rounded-full border border-[#E7C375] bg-[#FFF7EC] px-2.5 py-1 text-[10px] font-light uppercase tracking-[0.2em] text-[#132235]">
                   Administrator
                 </span>
               </div>
@@ -201,8 +201,8 @@ function LoginPage() {
                   Account
                 </p>
                 <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm">
-                  <div className="font-light text-[#102235]">Global Administrator</div>
-                  <ShieldCheck className="h-5 w-5 text-[#087E87]" />
+                  <div className="font-light text-[#132235]">Global Administrator</div>
+                  <ShieldCheck className="h-5 w-5 text-[var(--brand-link)]" />
                 </div>
               </div>
 
@@ -213,7 +213,7 @@ function LoginPage() {
                 }} />
               ) : <form className="mt-6 space-y-5" onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-light text-[#102235]">
+                  <label htmlFor="email" className="mb-2 block text-sm font-light text-[#132235]">
                     Email address
                   </label>
                   <div className="relative">
@@ -222,7 +222,7 @@ function LoginPage() {
                       id="email"
                       type="email"
                       {...register('email')}
-                      className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                      className="settings-input w-full py-3 pl-10 pr-3 text-sm transition"
                       placeholder="name@lebati.co.za"
                       aria-invalid={errors.email ? 'true' : 'false'}
                     />
@@ -234,10 +234,10 @@ function LoginPage() {
 
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <label htmlFor="password" className="text-sm font-light text-[#102235]">
+                    <label htmlFor="password" className="text-sm font-light text-[#132235]">
                       Password
                     </label>
-                    <Link to="/forgot-password" className="text-sm font-light text-[#087E87] hover:text-[#065d68]">
+                    <Link to="/forgot-password" className="text-sm font-light text-[var(--brand-link)] hover:text-[var(--brand-link)]">
                       Forgot password?
                     </Link>
                   </div>
@@ -247,13 +247,13 @@ function LoginPage() {
                       id="password"
                       type={showPassword ? 'text' : 'password'}
                       {...register('password')}
-                      className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                      className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                       placeholder="••••••••"
                       aria-invalid={errors.password ? 'true' : 'false'}
                     />
                     <button
                       type="button"
-                      className="absolute right-3 top-3.5 text-slate-500 hover:text-[#102235]"
+                      className="absolute right-3 top-3.5 text-slate-500 hover:text-[#132235]"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       onClick={() => setShowPassword((value) => !value)}
                     >
@@ -274,7 +274,7 @@ function LoginPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:opacity-70"
+                  className="settings-button flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-light transition disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? 'Signing in...' : 'Sign in'}
                   <ArrowLeft className="h-4 w-4 rotate-180" />
@@ -282,14 +282,14 @@ function LoginPage() {
               </form>}
 
               <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
-                <div className="mb-2 flex items-center gap-2 font-light text-[#102235]">
-                  <ShieldAlert className="h-4 w-4 text-[#C6A66B]" />
+                <div className="mb-2 flex items-center gap-2 font-light text-[#132235]">
+                  <ShieldAlert className="h-4 w-4 text-[#E7C375]" />
                   Security information
                 </div>
                 <p className="leading-6">
                   Sign in with the Global Administrator account to manage workspace records.
                 </p>
-                <Link to="/onboarding" className="mt-2 inline-block text-[#087E87] underline underline-offset-4">Open onboarding</Link>
+                <Link to="/onboarding" className="mt-2 inline-block text-[var(--brand-link)] underline underline-offset-4">Open onboarding</Link>
               </div>
             </div>
           </main>
@@ -342,10 +342,10 @@ function PasswordRecoveryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FA] px-4 py-10 text-[#102235] sm:px-6 lg:px-8">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F5F6F8] px-4 py-10 text-[#132235] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl rounded-[32px] border border-slate-200 bg-white p-6 shadow-[0_30px_80px_rgba(16,34,53,0.08)] sm:p-8 lg:p-10">
         <div className="mb-8 flex items-center justify-between gap-4">
-          <Link to="/login" className="inline-flex items-center gap-2 text-sm font-light text-[#087E87] hover:text-[#065d68]">
+          <Link to="/login" className="inline-flex items-center gap-2 text-sm font-light text-[var(--brand-link)] hover:text-[var(--brand-link)]">
             <ArrowLeft className="h-4 w-4" /> Back to login
           </Link>
           <BrandLogo className="w-32" />
@@ -353,19 +353,19 @@ function PasswordRecoveryPage() {
 
         {step === 'request' ? (
           <div className="mx-auto max-w-xl">
-            <div className="mb-6 flex items-center gap-3 text-[#102235]">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF7F7] text-[#087E87]">
+            <div className="mb-6 flex items-center gap-3 text-[#132235]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FAF5E9] text-[var(--brand-link)]">
                 <KeyRound className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-[#087E87]">Reset access</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-[var(--brand-link)]">Reset access</p>
                 <h1 className="mt-2 text-3xl font-light">Forgot your password?</h1>
               </div>
             </div>
 
             <form onSubmit={requestForm.handleSubmit(handleRecoverySubmit)} className="space-y-5">
               <div>
-                <label htmlFor="recovery-email" className="mb-2 block text-sm font-light text-[#102235]">
+                <label htmlFor="recovery-email" className="mb-2 block text-sm font-light text-[#132235]">
                   Email address
                 </label>
                 <div className="relative">
@@ -374,7 +374,7 @@ function PasswordRecoveryPage() {
                     id="recovery-email"
                     type="email"
                     {...requestForm.register('email')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-3 text-sm transition"
                     placeholder="name@lebati.co.za"
                     aria-invalid={requestForm.formState.errors.email ? 'true' : 'false'}
                   />
@@ -388,7 +388,7 @@ function PasswordRecoveryPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+                className="settings-button flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
               >
                 Request reset link
               </button>
@@ -402,20 +402,20 @@ function PasswordRecoveryPage() {
               <CheckCircle2 className="h-5 w-5" />
               <span className="text-sm font-light uppercase tracking-[0.18em]">Confirmation</span>
             </div>
-            <h2 className="text-3xl font-light text-[#102235]">Reset instructions ready</h2>
+            <h2 className="text-3xl font-light text-[#132235]">Reset instructions ready</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              A reset token is available in this browser for <span className="font-light text-[#102235]">{recoveryEmail}</span>. Email delivery is unavailable.
+              A reset token is available in this browser for <span className="font-light text-[#132235]">{recoveryEmail}</span>. Email delivery is unavailable.
             </p>
 
-            <div className="mt-6 rounded-2xl border border-[#C6A66B]/40 bg-[#FFF7EC] p-4">
-              <div className="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#102235]">Reset token</div>
-              <div className="font-light text-lg font-light text-[#102235]">LBT-482153</div>
+            <div className="mt-6 rounded-2xl border border-[#E7C375]/40 bg-[#FFF7EC] p-4">
+              <div className="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#132235]">Reset token</div>
+              <div className="font-light text-lg font-light text-[#132235]">LBT-482153</div>
             </div>
 
             <button
               type="button"
               onClick={() => setStep('reset')}
-              className="mt-6 flex w-full items-center justify-center rounded-xl bg-[#087E87] px-4 py-3 text-sm font-light text-white transition hover:bg-[#065d68]"
+              className="settings-button mt-6 flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
             >
               Continue to reset password
             </button>
@@ -424,21 +424,21 @@ function PasswordRecoveryPage() {
 
         {step === 'reset' ? (
           <div className="mx-auto max-w-xl">
-            <h2 className="text-3xl font-light text-[#102235]">Set a new password</h2>
+            <h2 className="text-3xl font-light text-[#132235]">Set a new password</h2>
             <p className="mt-2 text-sm text-slate-600">
               Enter the reset token from the previous step.
             </p>
 
             <form onSubmit={resetForm.handleSubmit(handleResetSubmit)} className="mt-6 space-y-5">
               <div>
-                <label htmlFor="reset-token" className="mb-2 block text-sm font-light text-[#102235]">
+                <label htmlFor="reset-token" className="mb-2 block text-sm font-light text-[#132235]">
                   Reset token
                 </label>
                 <input
                   id="reset-token"
                   type="text"
                   {...resetForm.register('token')}
-                  className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                  className="settings-input w-full px-3 py-3 text-sm transition"
                 />
                 {resetForm.formState.errors.token ? (
                   <p className="mt-1.5 text-sm text-[#C34C4C]">{resetForm.formState.errors.token.message}</p>
@@ -446,7 +446,7 @@ function PasswordRecoveryPage() {
               </div>
 
               <div>
-                <label htmlFor="new-password" className="mb-2 block text-sm font-light text-[#102235]">
+                <label htmlFor="new-password" className="mb-2 block text-sm font-light text-[#132235]">
                   New password
                 </label>
                 <div className="relative">
@@ -455,12 +455,12 @@ function PasswordRecoveryPage() {
                     id="new-password"
                     type={showResetPassword ? 'text' : 'password'}
                     {...resetForm.register('password')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowResetPassword((value) => !value)}
-                    className="absolute right-3 top-3.5 text-slate-500 hover:text-[#102235]"
+                    className="absolute right-3 top-3.5 text-slate-500 hover:text-[#132235]"
                   >
                     {showResetPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -473,7 +473,7 @@ function PasswordRecoveryPage() {
               </div>
 
               <div>
-                <label htmlFor="confirm-password" className="mb-2 block text-sm font-light text-[#102235]">
+                <label htmlFor="confirm-password" className="mb-2 block text-sm font-light text-[#132235]">
                   Confirm password
                 </label>
                 <div className="relative">
@@ -482,12 +482,12 @@ function PasswordRecoveryPage() {
                     id="confirm-password"
                     type={showConfirmPassword ? 'text' : 'password'}
                     {...resetForm.register('confirmPassword')}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] py-3 pl-10 pr-11 text-sm outline-none transition focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                    className="settings-input w-full py-3 pl-10 pr-11 text-sm transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((value) => !value)}
-                    className="absolute right-3 top-3.5 text-slate-500 hover:text-[#102235]"
+                    className="absolute right-3 top-3.5 text-slate-500 hover:text-[#132235]"
                   >
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -501,7 +501,7 @@ function PasswordRecoveryPage() {
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+                className="settings-button flex w-full items-center justify-center px-4 py-3 text-sm font-light transition"
               >
                 Reset password
               </button>
@@ -514,14 +514,14 @@ function PasswordRecoveryPage() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#16836B] shadow-sm">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="mt-5 text-3xl font-light text-[#102235]">Password reset successful</h2>
+            <h2 className="mt-5 text-3xl font-light text-[#132235]">Password reset successful</h2>
             <p className="mt-3 text-sm leading-6 text-slate-600">
               Your password was updated for this browser session. Reloading restores the original password.
             </p>
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="mt-6 rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+              className="settings-button mt-6 px-4 py-3 text-sm font-light transition"
             >
               Return to login
             </button>
@@ -538,7 +538,7 @@ function AccessGrantedPage() {
   const email = (state as { email?: string } | null)?.email ?? ''
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F6F8FA] px-4 py-10 text-[#102235]">
+    <div className="flex min-h-screen items-center justify-center bg-[#F5F6F8] px-4 py-10 text-[#132235]">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -546,22 +546,22 @@ function AccessGrantedPage() {
       >
         <BrandLogo className="mx-auto w-44" />
         <p className="mt-6 text-xs uppercase tracking-[0.3em] text-[#16836B]">Access granted</p>
-        <h1 className="mt-3 text-4xl font-light text-[#102235]">Access confirmed</h1>
+        <h1 className="mt-3 text-4xl font-light text-[#132235]">Access confirmed</h1>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          Continue to {APP_NAME}{email ? <> as <span className="font-light text-[#102235]">{email}</span></> : null}.
+          Continue to {APP_NAME}{email ? <> as <span className="font-light text-[#132235]">{email}</span></> : null}.
         </p>
 
         <div className="mt-8 grid gap-3 rounded-2xl border border-[#BFE6D8] bg-white p-4 text-left text-sm text-slate-700">
           <div className="flex items-center gap-2">
-            <Building2 className="h-4 w-4 text-[#087E87]" />
+            <Building2 className="h-4 w-4 text-[var(--brand-link)]" />
             <span>Environment: authorised admin access</span>
           </div>
           <div className="flex items-center gap-2">
-            <CircleDashed className="h-4 w-4 text-[#087E87]" />
+            <CircleDashed className="h-4 w-4 text-[var(--brand-link)]" />
             <span>Verification reference: LBT-VERIFY-482153</span>
           </div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#087E87]" />
+            <ShieldCheck className="h-4 w-4 text-[var(--brand-link)]" />
             <span>Safe status: no production credentials used</span>
           </div>
         </div>
@@ -570,14 +570,14 @@ function AccessGrantedPage() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="rounded-xl bg-[#087E87] px-4 py-3 text-sm font-light text-white transition hover:bg-[#066d75]"
+            className="settings-button px-4 py-3 text-sm font-light transition"
           >
             Continue to dashboard
           </button>
           <button
             type="button"
             onClick={() => navigate('/login')}
-            className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b]"
+            className="settings-button px-4 py-3 text-sm font-light transition"
           >
             Return to login
           </button>

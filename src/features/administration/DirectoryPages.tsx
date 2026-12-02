@@ -75,7 +75,7 @@ export function IntegrationsPage() {
   }, [])
   const integration = state.integrations.find((item) => item.id === selected)
   return <Page title="API Integrations" description="Inspect integration prerequisites and planning environments. Provider credentials are managed only on the server.">
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{state.integrations.map((item) => <button key={item.id} type="button" className="settings-card text-left transition hover:border-blue-500" onClick={() => setSelected(item.id)}>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{state.integrations.map((item) => <button key={item.id} type="button" className="settings-card text-left transition brand-hover" onClick={() => setSelected(item.id)}>
       <p className="sb-eyebrow">{item.category}</p><h3 className="my-2 text-lg">{item.name}</h3><Status value={item.name === 'OpenAI' ? assistantState : item.status} /><p className="mt-3 text-xs opacity-70">{item.environment}</p>
     </button>)}</div>
     {integration && <Drawer title={integration.name} onClose={() => setSelected('')}>

@@ -49,9 +49,9 @@ function Chart({ title, data, series }: { title: string; data: { name: string; [
               <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.2} />
               <XAxis dataKey="name" tick={{ fontSize: 10 }} />
               <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
-              <Tooltip contentStyle={{ background: '#102235', color: 'white', borderRadius: 10 }} itemStyle={{ color: 'white' }} />
+              <Tooltip contentStyle={{ background: '#132235', color: 'white', borderRadius: 10 }} itemStyle={{ color: 'white' }} />
               {series.length > 1 && <Legend />}
-              {series.map((key, index) => <Bar key={key} dataKey={key} fill={index === 0 ? '#087E87' : '#C6A66B'} radius={[4, 4, 0, 0]} />)}
+              {series.map((key, index) => <Bar key={key} dataKey={key} fill={index === 0 ? 'var(--chart-primary)' : 'var(--chart-secondary)'} radius={[4, 4, 0, 0]} />)}
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -117,7 +117,7 @@ export default function WorkspaceOverview({ workspace, records, reports = false 
       <section className="settings-card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs uppercase tracking-widest text-teal">{workspaces[workspace]}</p>
+            <p className="mb-1 text-xs uppercase tracking-widest text-brand-link">{workspaces[workspace]}</p>
             <h2 className="text-2xl">{reports ? 'Reports & Analytics' : workspace === 'global' ? 'Global Command Centre' : 'Programme Overview'}</h2>
             <p className="mt-2 text-sm opacity-75">Fictional records for analysis. Changes are saved in this browser.</p>
           </div>
@@ -133,7 +133,7 @@ export default function WorkspaceOverview({ workspace, records, reports = false 
           const search = new URLSearchParams(params)
           if ('status' in metric) search.set('status', metric.status)
           const count = filtered.filter((item) => item.kind === metric.kind && matchesStatus(item.status, 'status' in metric ? metric.status : '')).length
-          return <Link key={metric.label} className="settings-card relative block transition hover:border-teal focus-visible:outline-2 focus-visible:outline-teal" to={'/dashboard/' + metric.path + '?' + search}>
+          return <Link key={metric.label} className="settings-card relative block transition hover:border-brand-link focus-visible:outline-2 focus-visible:outline-brand-link" to={'/dashboard/' + metric.path + '?' + search}>
             <ArrowUpRight className="absolute right-3 top-3 opacity-60" size={16} aria-hidden="true" />
             <div className="text-3xl">{count}</div>
             <div className="mt-2 text-sm">{metric.label}</div>

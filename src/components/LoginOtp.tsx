@@ -53,8 +53,8 @@ export default function LoginOtp({ onVerify, onBack }: { onVerify: () => void; o
       </div>
       <button type="submit" disabled={value.length !== 6} className="settings-button w-full">Verify and sign in</button>
       <div className="flex flex-wrap justify-between gap-2">
-        <button type="button" className="text-sm text-teal underline underline-offset-4" onClick={onBack}>Back to sign in</button>
-        <button type="button" className="text-sm text-teal underline underline-offset-4" onClick={() => {
+        <button type="button" className="text-sm text-brand-link underline underline-offset-4" onClick={onBack}>Back to sign in</button>
+        <button type="button" className="text-sm text-brand-link underline underline-offset-4" onClick={() => {
           setChallenge(issueCode())
           setValue('')
           setError('')

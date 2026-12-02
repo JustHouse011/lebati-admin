@@ -15,12 +15,12 @@ export function ProvinceComparison({ rows, measure, onChoose }: {
     <div className="space-y-2">
       {sorted.map(({ area, metrics }) => {
         const value = metrics?.[measure]
-        return <button key={area.id} type="button" onClick={() => onChoose(area)} className="block w-full rounded-md p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
+        return <button key={area.id} type="button" onClick={() => onChoose(area)} className="block w-full p-1.5 text-left hover:bg-brand-link/10 focus-visible:outline-2 focus-visible:outline-brand-link">
           <span className="flex flex-wrap justify-between gap-x-2 text-sm">
             <span>{area.name}</span><span>{value == null ? 'Unavailable' : showMeasure(measure, value)}</span>
           </span>
           <span className="mt-1.5 block h-1.5 rounded-full bg-slate-400/25" aria-hidden="true">
-            <span className="block h-full rounded-full bg-teal" style={{ width: max && value ? 100 * value / max + '%' : 0 }} />
+            <span className="block h-full rounded-full bg-[var(--chart-primary)]" style={{ width: max && value ? 100 * value / max + '%' : 0 }} />
           </span>
         </button>
       })}
@@ -64,8 +64,8 @@ export function GeographicTrends({ data, filters }: { data: Cohort[]; filters: G
             <CartesianGrid vertical={false} stroke="#94a3b8" strokeOpacity={0.25} />
             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
             <YAxis width={66} tick={{ fontSize: 11 }} tickFormatter={(value) => money ? 'R' + Intl.NumberFormat('en-ZA', { notation: 'compact' }).format(value / 100) : formatRate(value)} />
-            <Tooltip formatter={(value) => display(Number(value))} contentStyle={{ background: '#102235', color: 'white', borderRadius: 10 }} itemStyle={{ color: 'white' }} />
-            <Bar isAnimationActive={false} name="Recorded value" dataKey="value" fill="#345ee3" radius={[4, 4, 0, 0]} />
+            <Tooltip formatter={(value) => display(Number(value))} contentStyle={{ background: '#132235', color: 'white', borderRadius: 10 }} itemStyle={{ color: 'white' }} />
+            <Bar isAnimationActive={false} name="Recorded value" dataKey="value" fill="var(--chart-primary)" stroke="var(--chart-outline)" strokeWidth={0.7} radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -83,11 +83,11 @@ export function MerchantBreakdown({ metrics, onChoose }: { metrics: Metrics | nu
     <h3 className="mb-1 text-lg">Merchant category breakdown</h3>
     <p className="mb-4 text-xs opacity-75">Recorded spending by category. A category alone does not determine a review outcome.</p>
     {max ? <div className="space-y-2">{spending.filter((item) => item.cents > 0).map(({ category, cents, transactions }) =>
-      <button key={category} type="button" onClick={() => onChoose(category)} className="block w-full rounded-md p-1.5 text-left hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal">
+      <button key={category} type="button" onClick={() => onChoose(category)} className="block w-full p-1.5 text-left hover:bg-brand-link/10 focus-visible:outline-2 focus-visible:outline-brand-link">
         <span className="flex flex-wrap justify-between gap-x-2 text-sm">
           <span>{category}</span><span>{formatMoney(cents)} · {formatCount(transactions)} transactions</span>
         </span>
-        <span className="mt-1.5 block h-1.5 rounded-full bg-slate-400/25" aria-hidden="true"><span className="block h-full rounded-full bg-teal" style={{ width: 100 * cents / max + '%' }} /></span>
+        <span className="mt-1.5 block h-1.5 rounded-full bg-slate-400/25" aria-hidden="true"><span className="block h-full rounded-full bg-[var(--chart-primary)]" style={{ width: 100 * cents / max + '%' }} /></span>
       </button>)}</div> : <p className="my-8 text-sm opacity-75">No recorded spending matches these filters.</p>}
   </section>
 }

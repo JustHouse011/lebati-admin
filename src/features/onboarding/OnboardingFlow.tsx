@@ -1,3 +1,4 @@
+import { getPreferences } from '../../services/mockProfile'
 import { formatPreferredDate } from '../../services/mockProfile'
 import BrandLogo from '../../components/BrandLogo'
 import { APP_NAME } from '../../appName'
@@ -287,18 +288,18 @@ function OnboardingShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-[#F6F8FA] text-[#102235]">
+    <div data-theme={getPreferences().theme} className="auth-surface min-h-screen bg-[#F5F6F8] text-[#132235]">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(16,34,53,0.08)]">
           <div className="grid min-h-[92vh] lg:grid-cols-[320px_minmax(0,1fr)]">
-            <aside className="bg-[#102235] p-6 text-white lg:p-8">
+            <aside className="bg-[#132235] p-6 text-white lg:p-8">
               <div className="space-y-2">
                 <BrandLogo className="w-48" />
                 <div className="text-[10px] uppercase tracking-[0.28em] text-slate-300">Onboarding</div>
               </div>
 
               <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                <div className="mb-2 flex items-center gap-2 text-[#C6A66B]">
+                <div className="mb-2 flex items-center gap-2 text-[#E7C375]">
                   <BadgeCheck className="h-4 w-4" />
                   <span className="text-[10px] uppercase tracking-[0.25em]">Progress</span>
                 </div>
@@ -311,8 +312,8 @@ function OnboardingShell({
             <main className="bg-[#FFFFFF] p-5 sm:p-8 lg:p-10">
               <div className="mb-6 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-light uppercase tracking-[0.25em] text-[#087E87]">Stage B</p>
-                  <h1 className="mt-2 text-3xl font-light text-[#102235]">{title}</h1>
+                  <p className="text-[10px] font-light uppercase tracking-[0.25em] text-[var(--brand-link)]">Stage B</p>
+                  <h1 className="mt-2 text-3xl font-light text-[#132235]">{title}</h1>
                   {subtitle ? <p className="mt-2 max-w-2xl text-sm text-slate-600">{subtitle}</p> : null}
                 </div>
                 <button
@@ -321,7 +322,7 @@ function OnboardingShell({
                     window.localStorage.removeItem(STORAGE_KEY)
                     window.location.href = '/onboarding/invitation'
                   }}
-                  className="rounded-full border border-slate-200 px-3 py-2 text-xs font-light uppercase tracking-[0.18em] text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
+                  className="border border-slate-200 px-3 py-2 text-xs font-light uppercase tracking-[0.18em] text-[#132235] transition hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]"
                 >
                   Reset onboarding
                 </button>
@@ -359,13 +360,13 @@ function OnboardingProgress() {
         const isCompleted = index < currentIndex
 
         return (
-          <div key={step.path} className="flex items-center gap-3">
+          <div key={step.path} aria-current={isActive ? 'step' : undefined} className="flex items-center gap-3">
             <div
               className={`flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-light ${
                 isCompleted
-                  ? 'border-[#087E87] bg-[#087E87] text-white'
+                  ? 'border-[var(--brand-accent)] bg-[var(--brand-primary)] text-white'
                   : isActive
-                    ? 'border-[#C6A66B] bg-[#FFF7EC] text-[#102235]'
+                    ? 'border-[#E7C375] bg-[#FFF7EC] text-[#132235]'
                     : 'border-white/20 bg-transparent text-slate-300'
               }`}
             >
@@ -420,21 +421,22 @@ function InvitationPage() {
             <button
               key={invitation.id}
               type="button"
+              aria-pressed={selected}
               onClick={() => selectInvitation(invitation)}
               className={`rounded-[28px] border p-4 text-left transition ${
                 selected
-                  ? 'border-[#087E87] bg-[#F0FBFB] shadow-[0_12px_30px_rgba(8,126,135,0.12)]'
-                  : 'border-slate-200 bg-[#F8FAFB] hover:border-[#C6A66B] hover:bg-[#FFF7EC]'
+                  ? 'border-[var(--brand-accent)] bg-[#FAF5E9] shadow-[0_12px_30px_rgba(19,34,53,0.08)]'
+                  : 'border-slate-200 bg-[#F8FAFB] hover:border-[#E7C375] hover:bg-[#FFF7EC]'
               }`}
             >
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#087E87]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--brand-link)]">
                     {isValid ? <BadgeCheck className="h-4 w-4" /> : <AlertCircle className="h-4 w-4 text-[#C34C4C]" />}
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{invitation.id}</div>
-                    <div className="text-sm font-light text-[#102235]">{ROLE_LABELS[invitation.role]}</div>
+                    <div className="text-sm font-light text-[#132235]">{ROLE_LABELS[invitation.role]}</div>
                   </div>
                 </div>
                 <span className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.18em] ${
@@ -447,7 +449,7 @@ function InvitationPage() {
               </div>
 
               <div className="space-y-2 text-sm text-slate-700">
-                <div className="font-light text-[#102235]">{invitation.organisationName}</div>
+                <div className="font-light text-[#132235]">{invitation.organisationName}</div>
                 <div>{invitation.email}</div>
                 <div className="text-slate-500">Expires {invitation.expiryDate}</div>
               </div>
@@ -457,8 +459,8 @@ function InvitationPage() {
       </div>
 
       <div className="mt-8 rounded-[28px] border border-slate-200 bg-[#F8FAFB] p-5">
-        <div className="mb-3 flex items-center gap-2 text-[#102235]">
-          <KeyRound className="h-4 w-4 text-[#087E87]" />
+        <div className="mb-3 flex items-center gap-2 text-[#132235]">
+          <KeyRound className="h-4 w-4 text-[var(--brand-link)]" />
           <span className="text-sm font-light uppercase tracking-[0.18em]">Invitation status</span>
         </div>
         <p className="text-sm text-slate-600">Your next step depends on the status of this invitation.</p>
@@ -469,7 +471,7 @@ function InvitationPage() {
           type="button"
           onClick={continueToRole}
           disabled={!draft.invitationId}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light transition disabled:cursor-not-allowed"
         >
           Continue
           <ChevronRight className="h-4 w-4" />
@@ -518,30 +520,31 @@ function RolePage() {
               <button
                 key={card.value}
                 type="button"
+                aria-pressed={selected}
                 disabled={disabled}
                 onClick={() => handleRoleClick(card.value)}
                 className={`group rounded-[28px] border p-5 text-left transition ${
                   selected
-                    ? 'border-[#087E87] bg-[#F0FBFB] shadow-[0_12px_30px_rgba(8,126,135,0.12)]'
+                    ? 'border-[var(--brand-accent)] bg-[#FAF5E9] shadow-[0_12px_30px_rgba(19,34,53,0.08)]'
                     : disabled
                       ? 'cursor-not-allowed border-slate-200 bg-slate-100 opacity-65'
-                      : 'border-slate-200 bg-[#F8FAFB] hover:border-[#C6A66B] hover:bg-[#FFF7EC]'
+                      : 'border-slate-200 bg-[#F8FAFB] hover:border-[#E7C375] hover:bg-[#FFF7EC]'
                 }`}
               >
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#087E87] shadow-sm">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[var(--brand-link)] shadow-sm">
                     <Icon className="h-5 w-5" />
                   </div>
                   {selected ? (
                     <span className="rounded-full bg-[#EAF8F3] px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-[#16836B]">selected</span>
                   ) : null}
                 </div>
-                <h2 className="text-xl font-light text-[#102235]">{card.title}</h2>
+                <h2 className="text-xl font-light text-[#132235]">{card.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{card.description}</p>
                 {disabled ? (
                   <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#C34C4C]">Unavailable for this invitation</p>
                 ) : (
-                  <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#087E87]">Allowed by invitation</p>
+                  <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[var(--brand-link)]">Allowed by invitation</p>
                 )}
               </button>
             )
@@ -553,7 +556,7 @@ function RolePage() {
         <button
           type="button"
           onClick={() => navigate('/onboarding/invitation')}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] transition hover:border-[#087E87] hover:text-[#087E87]"
+          className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] transition hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]"
         >
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
@@ -561,7 +564,7 @@ function RolePage() {
           type="button"
           onClick={continueRoleSelection}
           disabled={!draft.role || !allowedRole || draft.role !== allowedRole}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white transition hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light transition disabled:cursor-not-allowed"
         >
           Continue
           <ArrowRight className="h-4 w-4" />
@@ -627,14 +630,14 @@ function OrganisationPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm font-light text-[#102235]">Registered organisation name</label>
-            <input {...register('organisationName')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Registered organisation name</label>
+            <input {...register('organisationName')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.organisationName ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.organisationName.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Organisation type</label>
-            <select {...register('organisationType')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20">
+            <label className="mb-2 block text-sm font-light text-[#132235]">Organisation type</label>
+            <select {...register('organisationType')} className="settings-input w-full px-3 py-3 text-sm">
               <option>Licensed Gambling Operator</option>
               <option>Compliance Organisation</option>
               <option>Government / Regulatory Organisation</option>
@@ -644,31 +647,31 @@ function OrganisationPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Company registration number</label>
-            <input {...register('registrationNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Company registration number</label>
+            <input {...register('registrationNumber')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.registrationNumber ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.registrationNumber.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Gambling licence number</label>
-            <input {...register('licenceNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" placeholder="Optional for non-operators" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Gambling licence number</label>
+            <input {...register('licenceNumber')} className="settings-input w-full px-3 py-3 text-sm" placeholder="Optional for non-operators" />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Business email</label>
-            <input {...register('businessEmail')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Business email</label>
+            <input {...register('businessEmail')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.businessEmail ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.businessEmail.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Contact number</label>
-            <input {...register('contactNumber')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Contact number</label>
+            <input {...register('contactNumber')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.contactNumber ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.contactNumber.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Province</label>
-            <select {...register('province')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20">
+            <label className="mb-2 block text-sm font-light text-[#132235]">Province</label>
+            <select {...register('province')} className="settings-input w-full px-3 py-3 text-sm">
               {PROVINCES.map((province) => (
                 <option key={province} value={province}>{province}</option>
               ))}
@@ -676,47 +679,47 @@ function OrganisationPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">City</label>
-            <input {...register('city')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">City</label>
+            <input {...register('city')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.city ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.city.message}</p> : null}
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm font-light text-[#102235]">Business address</label>
-            <textarea {...register('businessAddress')} rows={3} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Business address</label>
+            <textarea {...register('businessAddress')} rows={3} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.businessAddress ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.businessAddress.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Authorised representative first name</label>
-            <input {...register('representativeFirstName')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Authorised representative first name</label>
+            <input {...register('representativeFirstName')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeFirstName ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeFirstName.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Authorised representative surname</label>
-            <input {...register('representativeSurname')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Authorised representative surname</label>
+            <input {...register('representativeSurname')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeSurname ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeSurname.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Representative email</label>
-            <input {...register('representativeEmail')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Representative email</label>
+            <input {...register('representativeEmail')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeEmail ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeEmail.message}</p> : null}
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-light text-[#102235]">Representative mobile number</label>
-            <input {...register('representativeMobile')} className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20" />
+            <label className="mb-2 block text-sm font-light text-[#132235]">Representative mobile number</label>
+            <input {...register('representativeMobile')} className="settings-input w-full px-3 py-3 text-sm" />
             {errors.representativeMobile ? <p className="mt-1 text-sm text-[#C34C4C]">{errors.representativeMobile.message}</p> : null}
           </div>
         </div>
 
         <div className="flex items-center justify-between border-t border-slate-200 pt-4">
-          <button type="button" onClick={() => navigate('/onboarding/role')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+          <button type="button" onClick={() => navigate('/onboarding/role')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
             <ArrowLeft className="h-4 w-4" /> Previous
           </button>
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+          <button type="submit" className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light">
             Continue <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -765,38 +768,38 @@ function IdentityPage() {
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="rounded-[28px] border border-slate-200 bg-[#F8FAFB] p-5">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#087E87] shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--brand-link)] shadow-sm">
               <IdCard className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#087E87]">Verification record</p>
-              <h2 className="text-xl font-light text-[#102235]">Identity verification</h2>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--brand-link)]">Verification record</p>
+              <h2 className="text-xl font-light text-[#132235]">Identity verification</h2>
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="mb-2 flex items-center gap-2 text-[#102235]">
-                <ShieldCheck className="h-4 w-4 text-[#087E87]" />
+              <div className="mb-2 flex items-center gap-2 text-[#132235]">
+                <ShieldCheck className="h-4 w-4 text-[var(--brand-link)]" />
                 <span className="text-sm font-light">Process overview</span>
               </div>
               <p className="text-sm leading-6 text-slate-600">Identity verification here uses workspace records. Keep personal identity documents and biometric data outside this workflow.</p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="mb-2 flex items-center gap-2 text-[#102235]">
-                <FileCheck2 className="h-4 w-4 text-[#C6A66B]" />
+              <div className="mb-2 flex items-center gap-2 text-[#132235]">
+                <FileCheck2 className="h-4 w-4 text-[#E7C375]" />
                 <span className="text-sm font-light">Privacy notice</span>
               </div>
               <p className="text-sm leading-6 text-slate-600">External identity services are disconnected. This workflow uses workspace records only.</p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <label className="mb-2 block text-sm font-light text-[#102235]">Verification outcome</label>
+              <label className="mb-2 block text-sm font-light text-[#132235]">Verification outcome</label>
               <select
                 value={status}
                 onChange={(event) => handleOutcomeChange(event.target.value as IdentityStatus)}
-                className="w-full rounded-xl border border-slate-200 bg-[#F8FAFB] px-3 py-3 text-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20"
+                className="settings-input w-full px-3 py-3 text-sm"
               >
                 <option value="not-started">Not started</option>
                 <option value="consent-required">Consent required</option>
@@ -809,11 +812,11 @@ function IdentityPage() {
             </div>
 
             <div className="flex gap-3">
-              <button type="button" onClick={startVerification} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+              <button type="button" onClick={startVerification} className="settings-button px-4 py-3 text-sm font-light">
                 {isLoading ? 'Starting...' : 'Start verification'}
               </button>
               {status === 'failed' ? (
-                <button type="button" onClick={() => setStatus('in-progress')} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+                <button type="button" onClick={() => setStatus('in-progress')} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
                   Retry
                 </button>
               ) : null}
@@ -824,12 +827,12 @@ function IdentityPage() {
         <div className="rounded-[28px] border border-slate-200 bg-white p-5">
           {isLoading ? (
             <div className="space-y-5">
-              <div className="flex items-center gap-3 text-[#087E87]">
+              <div className="flex items-center gap-3 text-[var(--brand-link)]">
                 <Clock3 className="h-5 w-5 animate-pulse" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Verification in progress</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-slate-200">
-                <motion.div initial={{ width: '0%' }} animate={{ width: '78%' }} className="h-full rounded-full bg-[#087E87]" />
+                <motion.div initial={{ width: '0%' }} animate={{ width: '78%' }} className="h-full rounded-full bg-[var(--brand-primary)]" />
               </div>
             </div>
           ) : status === 'verified' ? (
@@ -838,11 +841,11 @@ function IdentityPage() {
                 <CircleCheckBig className="h-5 w-5" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Verified</span>
               </div>
-              <h3 className="text-2xl font-light text-[#102235]">Identity verified</h3>
+              <h3 className="text-2xl font-light text-[#132235]">Identity verified</h3>
               <div className="rounded-2xl border border-[#CFE9E1] bg-[#F1FBF6] p-4 text-sm text-slate-700">
-                <div className="flex justify-between py-2"><span>Reference</span><span className="font-light text-[#102235]">WY-2026-482153</span></div>
-                <div className="flex justify-between py-2"><span>Timestamp</span><span className="font-light text-[#102235]">2026-11-04 21:44</span></div>
-                <div className="flex justify-between py-2"><span>Masked identifier</span><span className="font-light text-[#102235]">******4821</span></div>
+                <div className="flex justify-between py-2"><span>Reference</span><span className="font-light text-[#132235]">WY-2026-482153</span></div>
+                <div className="flex justify-between py-2"><span>Timestamp</span><span className="font-light text-[#132235]">2026-11-04 21:44</span></div>
+                <div className="flex justify-between py-2"><span>Masked identifier</span><span className="font-light text-[#132235]">******4821</span></div>
               </div>
             </div>
           ) : status === 'failed' ? (
@@ -851,16 +854,16 @@ function IdentityPage() {
                 <XCircle className="h-5 w-5" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Verification failed</span>
               </div>
-              <h3 className="text-2xl font-light text-[#102235]">Review required</h3>
+              <h3 className="text-2xl font-light text-[#132235]">Review required</h3>
               <p className="text-sm leading-6 text-slate-600">The verification review did not pass. You may retry or request manual review.</p>
             </div>
           ) : status === 'pending-review' ? (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-[#C6A66B]">
+              <div className="flex items-center gap-2 text-[var(--brand-link)]">
                 <Clock3 className="h-5 w-5" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Pending review</span>
               </div>
-              <h3 className="text-2xl font-light text-[#102235]">Awaiting manual review</h3>
+              <h3 className="text-2xl font-light text-[#132235]">Awaiting manual review</h3>
               <p className="text-sm leading-6 text-slate-600">Your application has been paused pending a manual identity review. No privileged access will be granted until this is resolved.</p>
             </div>
           ) : status === 'unavailable' ? (
@@ -869,7 +872,7 @@ function IdentityPage() {
                 <ShieldAlert className="h-5 w-5" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Unavailable</span>
               </div>
-              <h3 className="text-2xl font-light text-[#102235]">Verification unavailable</h3>
+              <h3 className="text-2xl font-light text-[#132235]">Verification unavailable</h3>
               <p className="text-sm leading-6 text-slate-600">Verification is unavailable for this outcome. Select another outcome or try again later.</p>
             </div>
           ) : (
@@ -878,7 +881,7 @@ function IdentityPage() {
                 <AlertCircle className="h-5 w-5" />
                 <span className="text-sm font-light uppercase tracking-[0.18em]">Not started</span>
               </div>
-              <h3 className="text-2xl font-light text-[#102235]">Ready to start</h3>
+              <h3 className="text-2xl font-light text-[#132235]">Ready to start</h3>
               <p className="text-sm leading-6 text-slate-600">No verification has yet been completed. Start the self-service identity check to continue the onboarding flow.</p>
             </div>
           )}
@@ -886,7 +889,7 @@ function IdentityPage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/organisation')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/organisation')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
         <button
@@ -897,7 +900,7 @@ function IdentityPage() {
             navigate('/onboarding/contact')
           }}
           disabled={!canContinue}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed"
         >
           Continue <ArrowRight className="h-4 w-4" />
         </button>
@@ -978,15 +981,15 @@ function ContactPage() {
       <div className="mx-auto max-w-3xl rounded-[30px] border border-slate-200 bg-[#F8FAFB] p-6 sm:p-8">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#087E87] shadow-sm">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[var(--brand-link)] shadow-sm">
               <Smartphone className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#087E87]">OTP verification</p>
-              <h2 className="mt-1 text-2xl font-light text-[#102235]">Confirm your contact details</h2>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--brand-link)]">OTP verification</p>
+              <h2 className="mt-1 text-2xl font-light text-[#132235]">Confirm your contact details</h2>
             </div>
           </div>
-          <div className="rounded-full border border-[#C6A66B] bg-[#FFF7EC] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#102235]">{countdown}s</div>
+          <div className="rounded-full border border-[#E7C375] bg-[#FFF7EC] px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#132235]">{countdown}s</div>
         </div>
 
         {status !== 'verified' && <p className="mt-4 text-sm">Verification code for this browser: <strong>{OTP_CODE}</strong></p>}
@@ -1005,7 +1008,7 @@ function ContactPage() {
               onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => handleKeyDown(index, event)}
               onPaste={handlePaste}
               aria-label={`OTP digit ${index + 1}`}
-              className="h-12 w-12 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white text-center text-xl font-light text-[#102235] shadow-sm outline-none focus:border-[#087E87] focus:ring-2 focus:ring-[#087E87]/20 sm:flex-none"
+              className="settings-input h-12 w-12 min-w-0 flex-1 text-center text-xl font-light text-[#132235] sm:flex-none"
             />
           ))}
         </div>
@@ -1023,18 +1026,18 @@ function ContactPage() {
         ) : null}
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={resendCode} className="text-sm font-light text-[#087E87] hover:text-[#065d68]">Restart verification</button>
-          <button type="button" onClick={verifyCode} disabled={!isComplete} className="rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+          <button type="button" onClick={resendCode} className="text-sm font-light text-[var(--brand-link)] hover:text-[var(--brand-link)]">Restart verification</button>
+          <button type="button" onClick={verifyCode} disabled={!isComplete} className="settings-button px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
             Verify code
           </button>
         </div>
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/identity')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/identity')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
-        <button type="button" onClick={() => navigate('/onboarding/review')} disabled={status !== 'verified'} className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" onClick={() => navigate('/onboarding/review')} disabled={status !== 'verified'} className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
           Continue <ArrowRight className="h-4 w-4" />
         </button>
       </div>
@@ -1102,21 +1105,21 @@ function ReviewPage() {
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-5">
           <div className="rounded-[28px] border border-slate-200 bg-[#F8FAFB] p-5">
-            <div className="mb-4 flex items-center gap-2 text-[#102235]">
-              <Building2 className="h-4 w-4 text-[#087E87]" />
+            <div className="mb-4 flex items-center gap-2 text-[#132235]">
+              <Building2 className="h-4 w-4 text-[var(--brand-link)]" />
               <span className="text-sm font-light uppercase tracking-[0.18em]">Organisation</span>
             </div>
             <div className="space-y-2 text-sm text-slate-700">
-              <div><span className="font-light text-[#102235]">Name:</span> {draft.organisationName}</div>
-              <div><span className="font-light text-[#102235]">Type:</span> {draft.organisationType}</div>
-              <div><span className="font-light text-[#102235]">Registration:</span> {draft.registrationNumber}</div>
-              <div><span className="font-light text-[#102235]">Location:</span> {draft.city}, {draft.province}</div>
+              <div><span className="font-light text-[#132235]">Name:</span> {draft.organisationName}</div>
+              <div><span className="font-light text-[#132235]">Type:</span> {draft.organisationType}</div>
+              <div><span className="font-light text-[#132235]">Registration:</span> {draft.registrationNumber}</div>
+              <div><span className="font-light text-[#132235]">Location:</span> {draft.city}, {draft.province}</div>
             </div>
           </div>
 
           <div className="rounded-[28px] border border-slate-200 bg-[#F8FAFB] p-5">
-            <div className="mb-4 flex items-center gap-2 text-[#102235]">
-              <UserRound className="h-4 w-4 text-[#087E87]" />
+            <div className="mb-4 flex items-center gap-2 text-[#132235]">
+              <UserRound className="h-4 w-4 text-[var(--brand-link)]" />
               <span className="text-sm font-light uppercase tracking-[0.18em]">Representative</span>
             </div>
             <div className="space-y-2 text-sm text-slate-700">
@@ -1127,34 +1130,34 @@ function ReviewPage() {
           </div>
 
           <div className="rounded-[28px] border border-slate-200 bg-[#F8FAFB] p-5">
-            <div className="mb-4 flex items-center gap-2 text-[#102235]">
-              <ShieldCheck className="h-4 w-4 text-[#087E87]" />
+            <div className="mb-4 flex items-center gap-2 text-[#132235]">
+              <ShieldCheck className="h-4 w-4 text-[var(--brand-link)]" />
               <span className="text-sm font-light uppercase tracking-[0.18em]">Verification</span>
             </div>
             <div className="space-y-2 text-sm text-slate-700">
-              <div><span className="font-light text-[#102235]">Identity status:</span> {draft.identityStatus}</div>
-              <div><span className="font-light text-[#102235]">Mobile / email OTP:</span> {draft.contactStatus}</div>
-              <div><span className="font-light text-[#102235]">Invitation:</span> {draft.invitationId}</div>
+              <div><span className="font-light text-[#132235]">Identity status:</span> {draft.identityStatus}</div>
+              <div><span className="font-light text-[#132235]">Mobile / email OTP:</span> {draft.contactStatus}</div>
+              <div><span className="font-light text-[#132235]">Invitation:</span> {draft.invitationId}</div>
             </div>
           </div>
         </div>
 
         <div className="rounded-[28px] border border-slate-200 bg-white p-5">
-          <div className="mb-4 flex items-center gap-2 text-[#102235]">
-            <CreditCard className="h-4 w-4 text-[#087E87]" />
+          <div className="mb-4 flex items-center gap-2 text-[#132235]">
+            <CreditCard className="h-4 w-4 text-[var(--brand-link)]" />
             <span className="text-sm font-light uppercase tracking-[0.18em]">Mandatory declarations</span>
           </div>
           <div className="space-y-4 text-sm text-slate-700">
             <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[#F8FAFB] p-3">
-              <input type="checkbox" checked={acknowledgements.accuracy} onChange={() => setAcknowledgements((current) => ({ ...current, accuracy: !current.accuracy }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[#087E87]" />
+              <input type="checkbox" checked={acknowledgements.accuracy} onChange={() => setAcknowledgements((current) => ({ ...current, accuracy: !current.accuracy }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[var(--brand-link)]" />
               <span>I confirm that the information provided is accurate to the best of my knowledge.</span>
             </label>
             <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[#F8FAFB] p-3">
-              <input type="checkbox" checked={acknowledgements.terms} onChange={() => setAcknowledgements((current) => ({ ...current, terms: !current.terms }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[#087E87]" />
+              <input type="checkbox" checked={acknowledgements.terms} onChange={() => setAcknowledgements((current) => ({ ...current, terms: !current.terms }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[var(--brand-link)]" />
               <span>I accept the {APP_NAME} terms for onboarding.</span>
             </label>
             <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[#F8FAFB] p-3">
-              <input type="checkbox" checked={acknowledgements.privacy} onChange={() => setAcknowledgements((current) => ({ ...current, privacy: !current.privacy }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[#087E87]" />
+              <input type="checkbox" checked={acknowledgements.privacy} onChange={() => setAcknowledgements((current) => ({ ...current, privacy: !current.privacy }))} className="mt-1 h-4 w-4 rounded border-slate-300 text-[var(--brand-link)]" />
               <span>I acknowledge the privacy notice and understand these records are stored in this browser.</span>
             </label>
           </div>
@@ -1162,10 +1165,10 @@ function ReviewPage() {
       </div>
 
       <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-4">
-        <button type="button" onClick={() => navigate('/onboarding/contact')} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+        <button type="button" onClick={() => navigate('/onboarding/contact')} className="inline-flex items-center gap-2 border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
           <ArrowLeft className="h-4 w-4" /> Previous
         </button>
-        <button type="button" onClick={handleSubmitApplication} disabled={!canSubmit} className="inline-flex items-center gap-2 rounded-xl bg-[#102235] px-5 py-3 text-sm font-light text-white hover:bg-[#0d1d2b] disabled:cursor-not-allowed disabled:bg-slate-300">
+        <button type="button" onClick={handleSubmitApplication} disabled={!canSubmit} className="settings-button inline-flex items-center gap-2 px-5 py-3 text-sm font-light disabled:cursor-not-allowed">
           Submit application
         </button>
       </div>
@@ -1200,19 +1203,19 @@ function StatusPage() {
       title: 'Returned for correction',
       description: 'Some fields require additional attention before resubmission. You may return to onboarding and correct the indicated information.',
       action: 'Resume onboarding',
-      tone: 'bg-[#FFF7EC] text-[#102235]',
+      tone: 'bg-[#FFF7EC] text-[#132235]',
     },
     'verification-pending': {
       title: 'Verification pending',
       description: 'Your identity verification is under manual review. No approval or activation will occur until the review is resolved.',
       action: 'Review status',
-      tone: 'bg-[#FFF7EC] text-[#102235]',
+      tone: 'bg-[#FFF7EC] text-[#132235]',
     },
     'not-started': {
       title: 'Not started',
       description: 'The onboarding flow has not yet been submitted.',
       action: 'Return to review',
-      tone: 'bg-[#F8FAFB] text-[#102235]',
+      tone: 'bg-[#F8FAFB] text-[#132235]',
     },
   }
 
@@ -1228,21 +1231,21 @@ function StatusPage() {
         <div className={`mx-auto inline-flex items-center rounded-full px-4 py-2 text-xs uppercase tracking-[0.2em] ${state.tone}`}>
           {state.title}
         </div>
-        <h2 className="mt-6 text-3xl font-light text-[#102235]">{state.title}</h2>
+        <h2 className="mt-6 text-3xl font-light text-[#132235]">{state.title}</h2>
         <p className="mt-4 text-sm leading-7 text-slate-600">{state.description}</p>
         {decision?.reason && <p className="mt-3 text-sm">{decision.reason}</p>}
 
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-left text-sm text-slate-700">
-          <div className="flex justify-between gap-3 py-2"><span>Reference</span><span className="font-light text-[#102235]">{draft.applicationReference || 'LBT-APP-0000'}</span></div>
-          <div className="flex justify-between gap-3 py-2"><span>Submitted</span><span className="font-light text-[#102235]">{draft.submissionDate ? formatPreferredDate(draft.submissionDate, true) : 'Not available'}</span></div>
-          <div className="flex justify-between gap-3 py-2"><span>Role</span><span className="font-light text-[#102235]">{draft.role ? ROLE_LABELS[draft.role as Role] : 'Not chosen'}</span></div>
+          <div className="flex justify-between gap-3 py-2"><span>Reference</span><span className="font-light text-[#132235]">{draft.applicationReference || 'LBT-APP-0000'}</span></div>
+          <div className="flex justify-between gap-3 py-2"><span>Submitted</span><span className="font-light text-[#132235]">{draft.submissionDate ? formatPreferredDate(draft.submissionDate, true) : 'Not available'}</span></div>
+          <div className="flex justify-between gap-3 py-2"><span>Role</span><span className="font-light text-[#132235]">{draft.role ? ROLE_LABELS[draft.role as Role] : 'Not chosen'}</span></div>
         </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button type="button" onClick={() => navigate('/onboarding/review')} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235] hover:border-[#087E87] hover:text-[#087E87]">
+          <button type="button" onClick={() => navigate('/onboarding/review')} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235] hover:border-[var(--brand-accent)] hover:text-[var(--brand-link)]">
             Review details
           </button>
-          <button type="button" onClick={() => navigate(nextPage)} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white hover:bg-[#0d1d2b]">
+          <button type="button" onClick={() => navigate(nextPage)} className="settings-button px-4 py-3 text-sm font-light">
             {state.action}
           </button>
         </div>

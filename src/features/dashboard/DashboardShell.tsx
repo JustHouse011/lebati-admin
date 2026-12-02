@@ -145,17 +145,17 @@ function DashboardHeader({ user, workspace, onWorkspaceChange, onThemeToggle, th
             {Object.entries(workspaces).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>}
-        <button type="button" aria-label={themeButtonLabel} title={themeButtonLabel} onClick={onThemeToggle} className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition ${isDark ? 'border-slate-700 bg-slate-900 text-[#C6A66B]' : 'border-slate-200 bg-[#F8FAFB] text-[#102235]'}`}>
+        <button type="button" aria-label={themeButtonLabel} title={themeButtonLabel} onClick={onThemeToggle} className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition ${isDark ? 'border-slate-700 bg-slate-900 text-[#E7C375]' : 'border-slate-200 bg-[#F8FAFB] text-[#132235]'}`}>
           {isDark ? <Sun className="h-4 w-4" strokeWidth={1.75} /> : <Moon className="h-4 w-4" strokeWidth={1.75} />}
         </button>
         <div className="relative">
           <button type="button" aria-label="Notifications" title="Notifications" onClick={onNotificationsToggle} className={`relative rounded-full border p-2.5 ${isDark ? 'border-slate-700 bg-slate-900 text-slate-300' : 'border-slate-200 bg-[#F8FAFB] text-slate-600'}`}>
             <Bell className="h-4 w-4" strokeWidth={1.75} />
-            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#C6A66B]" />
+            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#E7C375]" />
           </button>
           {notificationsOpen ? (
             <div className={`absolute right-0 top-14 z-20 w-80 max-w-[calc(100vw-6rem)] rounded-[20px] border p-3 shadow-[0_18px_42px_rgba(16,34,53,0.12)] ${isDark ? 'border-slate-700 bg-[#111827]' : 'border-slate-200 bg-white'}`}>
-              <div className="mb-2 flex items-center justify-between"><span className={`text-xs uppercase tracking-[0.18em] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Notifications</span><span className="text-xs text-[#087E87]">{notificationPreferences.inApp ? [notificationPreferences.restrictions, notificationPreferences.approvals, notificationPreferences.exceptions].filter(Boolean).length : 0} new</span></div>
+              <div className="mb-2 flex items-center justify-between"><span className={`text-xs uppercase tracking-[0.18em] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Notifications</span><span className="text-xs text-[var(--brand-link)]">{notificationPreferences.inApp ? [notificationPreferences.restrictions, notificationPreferences.approvals, notificationPreferences.exceptions].filter(Boolean).length : 0} new</span></div>
               {!notificationPreferences.inApp && <p className="p-2 text-sm">In-app notifications are turned off.</p>}
               <div className="space-y-2">
                 {(notificationPreferences.inApp ? [notificationPreferences.restrictions && 'New restriction review assigned', notificationPreferences.approvals && 'Onboarding approval updated', notificationPreferences.exceptions && 'Verification exception cleared'].filter((item): item is string => typeof item === 'string') : []).map((item) => (
@@ -189,7 +189,7 @@ function DashboardSidebar({ user, theme, workspace }: { user: DemoUser; theme: '
         <div className={`hidden text-xs ${collapsed ? '' : 'lg:block'} ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{APP_NAME}</div>
         <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed} aria-controls="workspace-navigation" onClick={toggleSidebar}
-          className="hidden h-9 w-9 self-end items-center justify-center rounded-lg text-xs hover:bg-teal/10 focus-visible:outline-2 focus-visible:outline-teal lg:flex">
+          className="hidden h-9 w-9 self-end items-center justify-center text-xs hover:bg-brand-link/10 focus-visible:outline-2 focus-visible:outline-brand-link lg:flex">
           {collapsed ? <ChevronRight size={18} aria-hidden="true" /> : <ChevronLeft size={18} aria-hidden="true" />}
         </button>
       </div>
@@ -198,16 +198,16 @@ function DashboardSidebar({ user, theme, workspace }: { user: DemoUser; theme: '
           const isActive = location.pathname === path || (path === '/settings/account' && location.pathname.startsWith('/settings/')) || (path !== '/dashboard' && location.pathname.startsWith(path))
           const itemLabel = workspace === 'nsfas' && path === '/dashboard/beneficiary-registry' ? 'Student Registry' : label
           return (
-            <NavLink key={path} to={path} end={path === '/dashboard'} aria-label={itemLabel} title={itemLabel} className={`flex items-center justify-center gap-3 rounded-2xl px-2 py-2.5 text-sm transition ${collapsed ? '' : 'lg:justify-start lg:px-3'} ${isActive ? 'bg-[#087E87] text-white shadow-[0_12px_24px_rgba(8,126,135,0.25)]' : isDark ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-600 hover:bg-[#F3F7FA] hover:text-[#102235]'}`}>
+            <NavLink key={path} to={path} end={path === '/dashboard'} aria-label={itemLabel} title={itemLabel} className={`flex items-center justify-center gap-3 rounded-2xl px-2 py-2.5 text-sm transition ${collapsed ? '' : 'lg:justify-start lg:px-3'} ${isActive ? 'bg-[var(--brand-primary)] text-white shadow-[0_12px_24px_rgba(8,126,135,0.25)]' : isDark ? 'text-slate-300 hover:bg-slate-800 hover:text-white' : 'text-slate-600 hover:bg-[#F3F7FA] hover:text-[#132235]'}`}>
               <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.75} />
               <span className={collapsed ? 'hidden' : 'hidden lg:inline'}>{itemLabel}</span>
             </NavLink>
           )
         })}
       </nav>
-      <div className={`mt-auto hidden ${collapsed ? '' : 'lg:block'} rounded-[26px] border p-4 ${isDark ? 'border-slate-700 bg-slate-900/70' : 'border-[#C6A66B]/30 bg-[#FFF9F0]'}`}>
-        <div className={`mb-2 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-[#102235]'}`}>
-          <ShieldCheck className="h-4 w-4 text-[#087E87]" strokeWidth={1.75} />
+      <div className={`mt-auto hidden ${collapsed ? '' : 'lg:block'} rounded-[26px] border p-4 ${isDark ? 'border-slate-700 bg-slate-900/70' : 'border-[#E7C375]/30 bg-[#FFF9F0]'}`}>
+        <div className={`mb-2 flex items-center gap-2 ${isDark ? 'text-slate-200' : 'text-[#132235]'}`}>
+          <ShieldCheck className="h-4 w-4 text-[var(--brand-link)]" strokeWidth={1.75} />
           <span className="text-[10px] uppercase tracking-[0.2em]">Status</span>
         </div>
         <p className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Workspace records are managed in this browser.</p>
@@ -290,26 +290,26 @@ function ApprovalQueuePage() {
     <div className="space-y-6">
       <div className="mb-2 flex items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.28em] text-[#087E87]">Approvals</p>
-          <h2 className="mt-2 text-2xl font-light text-[#102235]">Onboarding approval queue</h2>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--brand-link)]">Approvals</p>
+          <h2 className="mt-2 text-2xl font-light text-[#132235]">Onboarding approval queue</h2>
         </div>
-        <button type="button" onClick={() => setDrawerOpen(true)} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-sm text-[#102235]">View details</button>
+        <button type="button" onClick={() => setDrawerOpen(true)} className="border border-slate-200 bg-white px-3 py-2 text-sm text-[#132235]">View details</button>
       </div>
       <div className="rounded-[28px] border border-slate-200 bg-white p-5">
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-slate-600">
+          <div className="flex items-center gap-2 text-sm text-slate-600">
             <Search className="h-4 w-4 text-slate-400" />
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search applications" className="w-48 bg-transparent outline-none" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search applications" className="settings-input w-48" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as 'all' | QueueRecord['status'])} className="rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-[#102235]">
+            <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as 'all' | QueueRecord['status'])} className="settings-input px-3 py-2 text-sm text-[#132235]">
               <option value="all">All statuses</option>
               <option value="Pending">Pending</option>
               <option value="Manual review">Manual review</option>
               <option value="Needs correction">Needs correction</option>
               <option value="Approved">Approved</option>
             </select>
-            <select value={sortKey} onChange={(event) => setSortKey(event.target.value as 'submittedAt' | 'risk')} className="rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-2 text-sm text-[#102235]">
+            <select value={sortKey} onChange={(event) => setSortKey(event.target.value as 'submittedAt' | 'risk')} className="settings-input px-3 py-2 text-sm text-[#132235]">
               <option value="submittedAt">Newest</option>
               <option value="risk">Risk</option>
             </select>
@@ -332,10 +332,10 @@ function ApprovalQueuePage() {
                 <tbody>
                   {pageItems.map((item) => (
                     <tr key={item.id} className={`cursor-pointer border-t border-slate-200 ${selectedId === item.id ? 'bg-[#F1FBF6]' : 'bg-white'}`} onClick={() => { setSelectedId(item.id); setDrawerOpen(true) }}>
-                      <td className="px-4 py-3"><div className="font-light text-[#102235]">{item.applicant}</div><div className="text-xs text-slate-500">{item.id}</div></td>
+                      <td className="px-4 py-3"><div className="font-light text-[#132235]">{item.applicant}</div><div className="text-xs text-slate-500">{item.id}</div></td>
                       <td className="px-4 py-3 text-slate-600">{item.organisation}</td>
-                      <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.14em] ${item.status === 'Approved' ? 'bg-[#EAF8F3] text-[#16836B]' : item.status === 'Rejected' ? 'bg-[#FEF3F3] text-[#C34C4C]' : item.status === 'Needs correction' ? 'bg-[#FFF7EC] text-[#102235]' : 'bg-[#EEF4FF] text-[#102235]'}`}>{item.status}</span></td>
-                      <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.14em] ${item.risk === 'High' ? 'bg-[#FEF3F3] text-[#C34C4C]' : item.risk === 'Medium' ? 'bg-[#FFF7EC] text-[#102235]' : 'bg-[#EAF8F3] text-[#16836B]'}`}>{item.risk}</span></td>
+                      <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.14em] ${item.status === 'Approved' ? 'bg-[#EAF8F3] text-[#16836B]' : item.status === 'Rejected' ? 'bg-[#FEF3F3] text-[#C34C4C]' : item.status === 'Needs correction' ? 'bg-[#FFF7EC] text-[#132235]' : 'bg-[#F1F2F4] text-[#132235]'}`}>{item.status}</span></td>
+                      <td className="px-4 py-3"><span className={`rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.14em] ${item.risk === 'High' ? 'bg-[#FEF3F3] text-[#C34C4C]' : item.risk === 'Medium' ? 'bg-[#FFF7EC] text-[#132235]' : 'bg-[#EAF8F3] text-[#16836B]'}`}>{item.risk}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -347,7 +347,7 @@ function ApprovalQueuePage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Selected application</p>
-                      <h3 className="mt-2 text-xl font-light text-[#102235]">{selected.applicant}</h3>
+                      <h3 className="mt-2 text-xl font-light text-[#132235]">{selected.applicant}</h3>
                     </div>
                     <span className="rounded-full bg-[#EAF8F3] px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-[#16836B]">{selected.status}</span>
                   </div>
@@ -358,10 +358,10 @@ function ApprovalQueuePage() {
                     <div className="flex justify-between"><span>Owner</span><span>{selected.owner}</span></div>
                   </div>
                   <div className="mt-4 space-y-2">
-                    <button type="button" onClick={() => { setSelectedId(selected.id); setDrawerOpen(true) }} className="w-full rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white">View application</button>
-                    <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="w-full rounded-xl border border-[#087E87] bg-[#EAF8F3] px-4 py-3 text-sm font-light text-[#087E87] disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
-                    <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Request manual review</button>
-                    <button type="button" onClick={() => { setDecisionReason(''); setDrawerOpen(true) }} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject or correct</button>
+                    <button type="button" onClick={() => { setSelectedId(selected.id); setDrawerOpen(true) }} className="settings-button w-full px-4 py-3 text-sm font-light">View application</button>
+                    <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="settings-button w-full px-4 py-3 text-sm font-light disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
+                    <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="w-full border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235]">Request manual review</button>
+                    <button type="button" onClick={() => { setDecisionReason(''); setDrawerOpen(true) }} className="w-full border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235]">Reject or correct</button>
                   </div>
                 </>
               ) : <div className="py-10 text-sm text-slate-600">Select an application to preview details.</div>}
@@ -369,40 +369,40 @@ function ApprovalQueuePage() {
           </div>
         )}
         <div className="mt-4 flex items-center justify-between">
-          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-full border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Previous</button>
+          <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="border border-slate-200 px-3 py-2 text-sm text-[#132235] disabled:opacity-40">Previous</button>
           <span className="text-sm text-slate-600">Page {page} of {totalPages}</span>
-          <button type="button" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} disabled={page === totalPages} className="rounded-full border border-slate-200 px-3 py-2 text-sm text-[#102235] disabled:opacity-40">Next</button>
+          <button type="button" onClick={() => setPage((current) => Math.min(totalPages, current + 1))} disabled={page === totalPages} className="border border-slate-200 px-3 py-2 text-sm text-[#132235] disabled:opacity-40">Next</button>
         </div>
       </div>
       {drawerOpen && selected ? (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#102235]/40 p-4">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#132235]/40 p-4">
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-2xl rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_24px_70px_rgba(16,34,53,0.18)]">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-2xl font-light text-[#102235]">{selected.applicant}</h3>
-              <button type="button" onClick={() => setDrawerOpen(false)} className="rounded-full border border-slate-200 p-2 text-slate-600"><X className="h-4 w-4" /></button>
+              <h3 className="text-2xl font-light text-[#132235]">{selected.applicant}</h3>
+              <button type="button" onClick={() => setDrawerOpen(false)} className="border border-slate-200 p-2 text-slate-600"><X className="h-4 w-4" /></button>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="rounded-2xl border border-slate-200 bg-[#F8FAFB] p-4 text-sm text-slate-700">
-                <div className="mb-2 flex items-center gap-2 text-[#102235]"><IdCard className="h-4 w-4" /> Verification check</div>
+                <div className="mb-2 flex items-center gap-2 text-[#132235]"><IdCard className="h-4 w-4" /> Verification check</div>
                 <div className="flex justify-between"><span>Status</span><span>{selected.verificationStatus}</span></div>
                 <div className="mt-2 flex justify-between"><span>Submitted</span><span>{formatPreferredDate(selected.submittedAt)}</span></div>
                 <div className="mt-2 flex justify-between"><span>Risk</span><span>{selected.risk}</span></div>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-[#F8FAFB] p-4 text-sm text-slate-700">
-                <div className="mb-2 flex items-center gap-2 text-[#102235]"><ShieldCheck className="h-4 w-4" /> Decision history</div>
+                <div className="mb-2 flex items-center gap-2 text-[#132235]"><ShieldCheck className="h-4 w-4" /> Decision history</div>
                 <div className="flex justify-between"><span>Last action</span><span>{selected.lastAction}</span></div>
                 <div className="mt-2 flex justify-between"><span>Owner</span><span>{selected.owner}</span></div>
               </div>
             </div>
             <div className="mt-4 rounded-2xl border border-slate-200 bg-[#F8FAFB] p-4 text-sm text-slate-700">
-              <div className="mb-2 font-light text-[#102235]">Reason</div>
-              <textarea value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} rows={3} placeholder="Optional note for approval, rejection or correction" className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 outline-none focus:border-[#087E87]" />
+              <div className="mb-2 font-light text-[#132235]">Reason</div>
+              <textarea value={decisionReason} onChange={(event) => setDecisionReason(event.target.value)} rows={3} placeholder="Optional note for approval, rejection or correction" className="settings-input w-full px-3 py-3" />
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="rounded-xl bg-[#102235] px-4 py-3 text-sm font-light text-white disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
-              <button type="button" onClick={() => completeDecision('Reject', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Reject</button>
-              <button type="button" onClick={() => completeDecision('Return for Correction', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Return for correction</button>
-              <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#102235]">Manual review</button>
+              <button type="button" onClick={() => completeDecision('Approve', selected)} disabled={!allowApproval} className="settings-button px-4 py-3 text-sm font-light disabled:cursor-not-allowed disabled:opacity-50">Approve</button>
+              <button type="button" onClick={() => completeDecision('Reject', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235]">Reject</button>
+              <button type="button" onClick={() => completeDecision('Return for Correction', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235]">Return for correction</button>
+              <button type="button" onClick={() => completeDecision('Request Manual Review', selected)} className="border border-slate-200 bg-white px-4 py-3 text-sm font-light text-[#132235]">Manual review</button>
             </div>
           </motion.div>
         </div>
@@ -537,12 +537,12 @@ function DashboardShell() {
   const page = <DashboardView user={user} workspace={workspace} records={records} change={changeRecord} />
 
   return (
-    <div data-theme={theme} className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0f172a] text-white' : 'bg-[#F6F8FA] text-[#102235]'}`}>
+    <div data-theme={theme} className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0f172a] text-white' : 'bg-[#F5F6F8] text-[#132235]'}`}>
       <SandboxProvider>
       <AssistantProvider workspace={workspace}>
       <div className="flex min-h-screen">
         <DashboardSidebar user={user} theme={theme} workspace={workspace} />
-        <main className={`min-w-0 flex-1 p-4 sm:p-6 lg:p-8 ${theme === 'dark' ? 'bg-[#0f172a]' : 'bg-[#F6F8FA]'}`}>
+        <main className={`min-w-0 flex-1 p-4 sm:p-6 lg:p-8 ${theme === 'dark' ? 'bg-[#0f172a]' : 'bg-[#F5F6F8]'}`}>
           <DashboardHeader user={user} workspace={workspace} onWorkspaceChange={changeWorkspace} onThemeToggle={() => setTheme((value) => (value === 'light' ? 'dark' : 'light'))} theme={theme} onNotificationsToggle={() => setNotificationsOpen((value) => !value)} notificationsOpen={notificationsOpen} />
           {location.pathname.startsWith('/settings') ? <Routes>
             <Route path="profile" element={<ProfilePage />} />
