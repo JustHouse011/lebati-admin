@@ -57,3 +57,23 @@ See [backend roadmap](LEBATI_BACKEND_INTEGRATION_ROADMAP.md) and [delivery repor
 Continued from the Phase 2 commit on `feature/lebati-phase-3-ux-refinement`. The shared design system, compact context header/page search, grouped navigation, six-KPI executive view, transaction/risk drawers, presentation simulator, OTP/phone previews, question editor and merchant progress have been refined. Frontend routes/charts now load lazily, with a stable framework chunk and no increased warning threshold. Original API/server security, production environment and legacy records remain preserved.
 
 The UX register and full delivery report are in [LEBATI_PHASE_3_UX_REFINEMENT.md](LEBATI_PHASE_3_UX_REFINEMENT.md). It records baseline findings, screenshots, measured bundle sizes, final validation, known limitations and local commit details. This continues to be a synthetic frontend build requiring manual review; nothing is pushed or deployed. Production persistence, provider integrations and bidirectional legacy synchronisation remain backend dependencies.
+
+## Final Phase 3 identity release — 2 December 2026
+
+The subsequent user instruction authorises the final gold/navy refinement, feature-branch push and production release. This supersedes the earlier local-only review gate for this release. Work continues on `feature/lebati-global-gold-refinement`, preserving the complete Phase 1–3 history and the `de68a6c` global-control refinement.
+
+| Area | Final frontend behaviour | Status |
+| --- | --- | --- |
+| Identity | Signature gold `#E7C375`, deep navy `#132235`, white and `#F5F6F8` neutral canvas. Retired royal-blue tokens, gradients, active fills and chart hues removed. | Verified: 242 route/theme/viewport checks without violations |
+| Navigation | Solid gold active item, navy label/icon, no gradient, blue shadow or inset double indicator. Transparent inactive items and accessible focus remain. | Implemented |
+| Featured metrics | Solid navy featured card; white value, gold label/icon, light neutral supporting text. Standard cards keep their existing surfaces, dimensions and radius. | Implemented |
+| Data visualisation | Navy/gold/muted-navy/grey palette with theme-aware chart ink; labelled gold-to-navy map scale. Red/amber/green operational and financial semantics retained. | Implemented |
+| Existing controls | Gold primary buttons and active tabs; navy button text; 32px standard buttons; transparent underlined fields, validation and keyboard focus retained. | Preserved and rechecked |
+| Security and data | No API/server, authentication/session, simulation reducer, seed, role-permission or production environment changes. Channel-specific previews and original logo assets retained. | Preserved |
+| Phase 4 | Backend integrations, authoritative data, durable state, lawful-processing/access controls and legacy reconciliation remain separate work. | Not started |
+
+Rollback reference recorded before release: Vercel production deployment `dpl_83cjETfm8FLcK4JfQh737VPc2mST`, [immutable deployment URL](https://lebati-admin-pflhunh1c-bongz011s-projects.vercel.app), Git commit `1d2f7d452be24c0a869a00d440f581054504f22e` on `main`. It was verified Ready before changes. If rollback becomes necessary, re-promote that deployment in the existing `lebati-admin` Vercel project; no rollback or environment change has been performed.
+
+The release uses the existing GitHub/Vercel project and production URL. Exact validation results, feature/release SHAs, deployment ID, production verification and any remaining limitations are provided in the final delivery report. Native date/dropdown panel rendering remains browser/OS controlled. Synthetic frontend workflows do not establish live financial or institutional integrations.
+
+Validation: strict TypeScript, ESLint and all 46 tests passed. Browser walkthrough covered 23 routes and the Phase 3 simulation workflows without browser exceptions; the shared-control audit passed 242 checks across light/dark themes and desktop/tablet/mobile sizes. Gold/navy contrast is 9.53:1. The production AI session endpoint returned HTTP 200 with state unconfigured before release; live AI generation remains a configuration dependency. Phase 4 backend work has not started.

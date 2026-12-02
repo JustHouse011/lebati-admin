@@ -8,7 +8,7 @@ const measures: Record<MapMeasure, string> = {
   gamblingCents: 'Gambling spend (ZAR)',
   prevalence: 'Affected participants (%)',
 }
-const shades = ['#dce6ff', '#91b0f3', '#4c74d1', '#24478e']
+const shades = ['#f4e6c5', '#e7c375', '#9b8455', '#132235']
 
 export default function GeographicMap({ selected, trail, rows, measure, onMeasure, onSelect }: {
   selected: Area
@@ -68,7 +68,7 @@ export default function GeographicMap({ selected, trail, rows, measure, onMeasur
           </svg>
           return null
         })}
-        {selected.point && <circle cx={selected.point[0]} cy={selected.point[1]} r={(frame?.[2] ?? 100) * 0.02} fill="#b68531" stroke="#102235" vectorEffect="non-scaling-stroke"><title>{selected.name}</title></circle>}
+        {selected.point && <circle cx={selected.point[0]} cy={selected.point[1]} r={(frame?.[2] ?? 100) * 0.02} fill="#b68531" stroke="#132235" vectorEffect="non-scaling-stroke"><title>{selected.name}</title></circle>}
       </svg>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs" aria-label={measures[measure] + ' legend'}>
         <span>{measures[measure]}</span>

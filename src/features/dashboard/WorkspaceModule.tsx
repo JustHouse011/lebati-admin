@@ -158,7 +158,7 @@ function RecordDrawer({ record, records, change, close }: {
       {record.kind === 'restriction' && <section className="border-t border-slate-200 py-4">
         <h3 className="mb-2 text-lg">Restriction lifecycle</h3>
         <ol className="flex flex-wrap gap-2 text-xs">
-          {restrictionStates.map((status) => <li key={status} aria-current={status === record.status ? 'step' : undefined} className={status === record.status ? 'rounded-full bg-teal px-3 py-2 text-white' : 'rounded-full border border-slate-200 px-3 py-2'}>{readable(status)}</li>)}
+          {restrictionStates.map((status) => <li key={status} aria-current={status === record.status ? 'step' : undefined} className={status === record.status ? 'rounded-full bg-brand-link px-3 py-2 text-white' : 'rounded-full border border-slate-200 px-3 py-2'}>{readable(status)}</li>)}
         </ol>
       </section>}
       {statuses.length > 0 && <form className="space-y-3 border-t border-slate-200 py-4" onSubmit={submit} key={record.status + record.name + record.programme}>
@@ -252,7 +252,7 @@ export default function WorkspaceModule({ workspace, module, records, change }: 
       <section className="settings-card">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="mb-1 text-xs uppercase tracking-widest text-teal">{workspaces[workspace]}</p>
+            <p className="mb-1 text-xs uppercase tracking-widest text-brand-link">{workspaces[workspace]}</p>
             <h2 className="text-2xl">{label}</h2>
             {module === 'risk-intelligence' && <p className="mt-2 text-sm opacity-75">Indicators require review before any finding can be made.</p>}
             {module === 'integrations' && <p className="mt-2 text-sm opacity-75">No external provider is connected.</p>}

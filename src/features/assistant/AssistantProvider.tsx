@@ -211,7 +211,7 @@ function AssistantPanel({ workspace, initial, onClose }: { workspace: GeoWorkspa
             {questions[workspace].map((item) => <button key={item} type="button" className="settings-button secondary text-left" onClick={() => setQuestion(item)}>{item}</button>)}
           </div>}
           {[...messages, ...(draft ? [{ role: 'assistant' as const, content: draft }] : [])].map(({ role, content }, index) =>
-            <article key={index} aria-label={role === 'user' ? 'Your message' : 'Assistant response'} className={`min-w-0 break-words rounded-xl border border-slate-200 px-3 py-2 text-sm leading-relaxed ${role === 'user' ? 'ml-6 bg-teal/10' : 'assistant-markdown mr-3'}`}>
+            <article key={index} aria-label={role === 'user' ? 'Your message' : 'Assistant response'} className={`min-w-0 break-words rounded-xl border border-slate-200 px-3 py-2 text-sm leading-relaxed ${role === 'user' ? 'ml-6 bg-brand-link/10' : 'assistant-markdown mr-3'}`}>
               {role === 'user' ? <p className="whitespace-pre-wrap">{content}</p> :
                 <ReactMarkdown skipHtml disallowedElements={['img', 'a']} unwrapDisallowed>{content}</ReactMarkdown>}
             </article>)}

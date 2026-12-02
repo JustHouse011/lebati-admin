@@ -3,8 +3,8 @@ import { chromium, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })
-const origin = 'http://127.0.0.1:5173'
-const dir = 'test-results/global-controls'
+const origin = process.env.LEBATI_TEST_URL || 'http://127.0.0.1:5173'
+const dir = process.env.LEBATI_TEST_URL ? 'test-results/production-controls' : 'test-results/global-controls'
 await mkdir(dir, { recursive: true })
 const errors = [], results = []
 page.on('pageerror', (error) => errors.push(error.message))
@@ -28,7 +28,24 @@ async function check(route, theme, width) {
     for (const el of [...document.querySelectorAll('button')].filter(visible)) if (getComputedStyle(el).borderRadius !== '32px') issues.push({ button: el.textContent.trim().slice(0,50), radius: getComputedStyle(el).borderRadius })
     for (const el of [...document.querySelectorAll('.settings-button:not(.secondary):not(.danger):not(.destructive), .sb-tabs button[aria-current=page], .settings-area nav a[aria-current=page]')].filter(visible)) {
       const css = getComputedStyle(el)
-      if (css.backgroundColor !== 'rgb(231, 195, 117)' || css.color !== 'rgb(23, 32, 51)') issues.push({ primary: el.textContent.trim(), background: css.backgroundColor, text: css.color })
+      if (css.backgroundColor !== 'rgb(231, 195, 117)' || css.color !== 'rgb(19, 34, 53)') issues.push({ primary: el.textContent.trim(), background: css.backgroundColor, text: css.color })
+    }
+    const active = document.querySelector('#workspace-navigation a[aria-current=page]')
+    if (active) {
+      const css = getComputedStyle(active)
+      const icon = active.querySelector('svg')
+      if (css.backgroundColor !== 'rgb(231, 195, 117)' || css.color !== 'rgb(19, 34, 53)' || css.backgroundImage !== 'none' || css.boxShadow !== 'none' || (icon && getComputedStyle(icon).color !== 'rgb(19, 34, 53)')) issues.push({ sidebar: 'Active navigation must be solid gold with navy text/icon and no shadow/gradient' })
+    }
+    const featured = document.querySelector('.sb-primary-metrics .sb-metric:first-child')
+    if (featured) {
+      const css = getComputedStyle(featured)
+      if (css.backgroundColor !== 'rgb(19, 34, 53)' || css.backgroundImage !== 'none' || getComputedStyle(featured.querySelector('dd')).color !== 'rgb(255, 255, 255)' || getComputedStyle(featured.querySelector('dt')).color !== 'rgb(231, 195, 117)') issues.push({ featured: 'Featured KPI must be solid navy with white value and gold label' })
+    }
+    // Audit the known retired brand hues; semantic red/amber/green and neutral navy remain valid.
+    const retired = new Set(['rgb(36, 74, 202)', 'rgb(52, 94, 227)', 'rgb(49, 86, 209)', 'rgb(24, 59, 154)', 'rgb(113, 148, 245)', 'rgb(76, 116, 209)', 'rgb(36, 71, 142)'])
+    for (const el of [...document.querySelectorAll('body *')].filter(visible)) {
+      const css = getComputedStyle(el)
+      if ([css.color, css.backgroundColor, css.fill, css.stroke].some((colour) => retired.has(colour))) issues.push({ retiredBrandColour: el.tagName, className: String(el.className).slice(0,70) })
     }
     if (document.documentElement.scrollWidth > innerWidth + 1) issues.push({ overflow: document.documentElement.scrollWidth - innerWidth })
     return issues

@@ -132,7 +132,7 @@ function GeographicDashboard({ workspace, access, geography }: { workspace: GeoW
   return <div className="space-y-5">
     <section className="settings-card" ref={moduleRef}>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="text-sm text-teal">{scopeLabels[workspace]} workspace</p><h2 className="mt-1 text-2xl sm:text-3xl">Geographic Risk Intelligence</h2></div>
+        <div><p className="text-sm text-brand-link">{scopeLabels[workspace]} workspace</p><h2 className="mt-1 text-2xl sm:text-3xl">Geographic Risk Intelligence</h2></div>
         <button type="button" className="settings-button" onClick={exportReport} disabled={!metrics}><Download size={16} aria-hidden="true" /> Export CSV</button>
       </div>
       <div className="my-4 rounded-xl border border-slate-200 p-3 text-sm leading-6">
@@ -161,7 +161,7 @@ function GeographicDashboard({ workspace, access, geography }: { workspace: GeoW
     </section>
 
     <nav aria-label="Geographic selection" className="flex flex-wrap items-center gap-2 text-sm">
-      {trail.map((area) => <button type="button" key={area.id} className="border border-slate-400/45 px-3 py-2 hover:bg-teal/10"
+      {trail.map((area) => <button type="button" key={area.id} className="border border-slate-400/45 px-3 py-2 hover:bg-brand-link/10"
         aria-current={selection.id === area.id ? 'location' : undefined} onClick={() => choose(area)}>{area.name}<span className="sr-only"> ({geographyLevels[area.level]})</span></button>)}
     </nav>
     <MetricCards metrics={metrics} workspace={workspace} month={filters.to} />
@@ -175,7 +175,7 @@ function GeographicDashboard({ workspace, access, geography }: { workspace: GeoW
           <input type="search" className="settings-input w-full pl-9" value={query} onChange={(event) => setQuery(event.target.value)} /></span>
       </label>
       {search && (matches.length ? <ul className="mt-3 grid gap-1 sm:grid-cols-2">
-        {matches.map((area) => <li key={area.id}><button type="button" className="p-2 text-left text-sm hover:bg-teal/10" onClick={() => choose(area)}>
+        {matches.map((area) => <li key={area.id}><button type="button" className="p-2 text-left text-sm hover:bg-brand-link/10" onClick={() => choose(area)}>
           {area.name} · {geographyLevels[area.level]}<span className="block text-xs opacity-75">{geography.lineage(area.id).slice(1, -1).map((item) => item.name).join(' / ')}</span>
         </button></li>)}
       </ul> : <p className="mt-3 text-sm">No matching places.</p>)}
